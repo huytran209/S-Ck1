@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lịch Sử 12 · Ôn Tập CK1</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-warm: #fefce8;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-soft: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent: #b91c1c;
+  --accent-hover: #991b1b;
+  --accent-soft: #fef2f2;
+  --accent-border: #fecaca;
+  --gold: #b45309;
+  --gold-soft: #fffbeb;
+  --gold-border: #fde68a;
+  --green: #15803d;
+  --green-soft: #f0fdf4;
+  --green-border: #bbf7d0;
+  --blue: #1d4ed8;
+  --blue-soft: #eff6ff;
+  --blue-border: #bfdbfe;
+  --red: #dc2626;
+  --red-soft: #fef2f2;
+  --red-border: #fecaca;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,0.05);
+  --shadow: 0 4px 12px rgba(15,23,42,0.06);
+  --radius: 14px;
+  --radius-sm: 9px;
+  --font-scale: 1;
+  --card-pad: 20px;
+  --card-gap: 16px;
+}
+
+html.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --surface-warm: #2c2416;
+  --text: #f1f5f9;
+  --text-muted: #cbd5e1;
+  --text-soft: #94a3b8;
+  --border: #334155;
+  --border-strong: #475569;
+  --accent: #f87171;
+  --accent-hover: #ef4444;
+  --accent-soft: rgba(248,113,113,0.13);
+  --accent-border: rgba(248,113,113,0.35);
+  --gold: #fbbf24;
+  --gold-soft: rgba(251,191,36,0.12);
+  --gold-border: rgba(251,191,36,0.32);
+  --green: #4ade80;
+  --green-soft: rgba(74,222,128,0.13);
+  --green-border: rgba(74,222,128,0.35);
+  --blue: #60a5fa;
+  --blue-soft: rgba(96,165,250,0.13);
+  --blue-border: rgba(96,165,250,0.35);
+  --red: #f87171;
+  --red-soft: rgba(248,113,113,0.14);
+  --red-border: rgba(248,113,113,0.38);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.25);
+  --shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+body.density-compact { --card-pad: 14px; --card-gap: 10px; }
+body.density-normal  { --card-pad: 20px; --card-gap: 16px; }
+body.density-relaxed { --card-pad: 26px; --card-gap: 22px; }
+
+* { box-sizing: border-box; }
+html { font-size: calc(15px * var(--font-scale)); scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+html.dark .app-header { background: rgba(15,23,42,0.92); }
+
+.header-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 10px 18px 0;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #b91c1c, #991b1b);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(185,28,28,0.28);
+}
+.brand-title {
+  font-size: 1.05rem;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.brand-sub {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.seg-group {
+  display: inline-flex;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 2px;
+  gap: 2px;
+}
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.seg-btn:hover { color: var(--text); }
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.tool-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tool-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.tool-btn.primary:hover { background: var(--accent-hover); color: #fff; }
+
+.exam-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tabs Row */
+.tabs-bar {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0;
+}
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 9px 13px 10px;
+  border-bottom: 2.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.tab-badge {
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-weight: 700;
+}
+.tab-btn.active .tab-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Main 2-column Layout */
+.layout {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 20px 18px 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 22px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static !important; order: -1; }
+}
+
+.main-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+  min-width: 0;
+}
+
+.sidebar {
+  position: sticky;
+  top: 112px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--card-pad);
+  box-shadow: var(--shadow-sm);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.section-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+.section-desc {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* Filter Bar */
+.filter-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.filter-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 4px;
+}
+.pill {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+.pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.search-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-family: inherit;
+}
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Question Card */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--card-pad);
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 120px;
+}
+.q-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.q-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.badge.num { background: var(--accent-soft); color: var(--accent); }
+.badge.lesson { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
+.badge.ok { background: var(--green-soft); color: var(--green); }
+.badge.err { background: var(--red-soft); color: var(--red); }
+
+.bookmark-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+.bookmark-btn:hover { border-color: var(--gold); color: var(--gold); }
+.bookmark-btn.saved {
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+  color: var(--gold);
+}
+
+.q-prompt {
+  font-size: 1rem;
+  font-weight: 650;
+  margin: 0 0 12px;
+  line-height: 1.55;
+}
+
+.opts-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.opt-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.48;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+.opt-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.opt-letter {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-weight: 750;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.opt-btn.selected {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+.opt-btn.selected .opt-letter { background: var(--blue); color: #fff; }
+.opt-btn.correct {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+.opt-btn.correct .opt-letter { background: var(--green); color: #fff; }
+.opt-btn.wrong {
+  border-color: var(--red);
+  background: var(--red-soft);
+}
+.opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+
+.explain-box {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border-left: 3.5px solid var(--green);
+  background: var(--green-soft);
+  font-size: 0.87rem;
+  line-height: 1.55;
+}
+.explain-box.is-wrong {
+  border-left-color: var(--red);
+  background: var(--red-soft);
+}
+.explain-title {
+  font-weight: 750;
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* True/False Passage & Statements */
+.passage-box {
+  padding: 13px 16px;
+  border-radius: 10px;
+  border-left: 4px solid var(--accent);
+  background: var(--surface-2);
+  font-size: 0.91rem;
+  line-height: 1.65;
+  white-space: pre-line;
+  margin-bottom: 14px;
+}
+.tf-stmt {
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 9px;
+  background: var(--surface);
+}
+.tf-stmt-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tf-stmt-text {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  flex: 1;
+}
+.tf-btns {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.tf-btn {
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+.tf-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tf-btn.selected { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+.tf-btn.correct { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+.tf-btn.wrong { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+.tf-note {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  border-left: 3px solid var(--green);
+}
+.tf-note.is-wrong { border-left-color: var(--red); }
+
+/* Sidebar */
+.progress-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.progress-pct {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+.progress-bar-bg {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2);
+  border-radius: 9px;
+  padding: 8px 6px;
+  text-align: center;
+}
+.stat-val { font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
+.stat-val.green { color: var(--green); }
+.stat-val.red { color: var(--red); }
+.stat-lbl { font-size: 0.72rem; color: var(--text-soft); margin-top: 2px; }
+
+.side-actions {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.side-actions .tool-btn { flex: 1; justify-content: center; }
+
+.q-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.q-dot {
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-family: inherit;
+  transition: all 0.12s ease;
+}
+.q-dot:hover { border-color: var(--accent); color: var(--accent); }
+.q-dot.ok { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+.q-dot.err { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
+.q-dot.sel { background: var(--blue-soft); border-color: var(--blue-border); color: var(--blue); }
+.q-dot.bm::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 0.74rem;
+  color: var(--text-soft);
+}
+.legend-item { display: inline-flex; align-items: center; gap: 4px; }
+.legend-dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+
+.quick-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.quick-nav-btn {
+  text-align: left;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.15s ease;
+}
+.quick-nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Essay Tab */
+.tip-callout {
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  color: var(--text);
+  font-size: 0.86rem;
+  margin-bottom: 12px;
+}
+.tip-callout strong { color: var(--gold); }
+.essay-textarea {
+  width: 100%;
+  min-height: 115px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  resize: vertical;
+  margin-bottom: 10px;
+}
+.essay-textarea:focus { outline: none; border-color: var(--accent); }
+.checklist-wrap {
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.checklist-item:last-child { border-bottom: none; }
+.checklist-item input { margin-top: 4px; accent-color: var(--accent); cursor: pointer; }
+.checklist-item.done span { text-decoration: line-through; color: var(--text-soft); }
+
+/* Theory & Active Recall */
+.theory-section h3 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.theory-section h4 {
+  margin: 14px 0 6px;
+  font-size: 0.95rem;
+  color: var(--gold);
+}
+.theory-list {
+  margin: 0;
+  padding-left: 19px;
+}
+.theory-list li { margin-bottom: 6px; font-size: 0.92rem; }
+.kw {
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+  transition: all 0.15s ease;
+}
+.recall-mode .kw {
+  color: transparent;
+  background: var(--border-strong);
+  cursor: pointer;
+  user-select: none;
+}
+.recall-mode .kw.revealed {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Comparison Tables */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+.cmp-table th, .cmp-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.cmp-table th {
+  background: var(--surface-2);
+  font-weight: 750;
+  color: var(--text);
+}
+.cmp-table tr:last-child td { border-bottom: none; }
+
+/* Timeline */
+.timeline-list {
+  position: relative;
+  padding-left: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.timeline-list::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  bottom: 6px;
+  width: 2.5px;
+  background: var(--border-strong);
+}
+.tl-item {
+  position: relative;
+  padding: 12px 15px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tl-item:hover, .tl-item.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -22px;
+  top: 17px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2.5px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--accent-border);
+}
+.tl-date {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+.tl-title { font-weight: 700; font-size: 0.95rem; }
+.tl-detail {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--accent-border);
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* Flashcards & Matching Game */
+.flashcard-stage {
+  perspective: 1000px;
+  margin: 14px 0;
+}
+.flashcard {
+  min-height: 210px;
+  border-radius: 16px;
+  border: 2px solid var(--accent-border);
+  background: linear-gradient(145deg, var(--surface), var(--surface-2));
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: var(--shadow);
+}
+.flashcard:hover { transform: translateY(-2px); border-color: var(--accent); }
+.fc-side-tag {
+  font-size: 0.75rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.fc-main {
+  font-size: 1.25rem;
+  font-weight: 750;
+  line-height: 1.45;
+}
+.fc-sub {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (max-width: 640px) { .match-grid { grid-template-columns: 1fr; } }
+.match-col { display: flex; flex-direction: column; gap: 8px; }
+.match-card {
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+.match-card:hover { border-color: var(--accent); }
+.match-card.picked { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+.match-card.matched { border-color: var(--green); background: var(--green-soft); color: var(--green); opacity: 0.72; cursor: default; }
+.match-card.wrong-flash { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+
+/* Tips 2x2 Grid */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 720px) { .tips-grid { grid-template-columns: 1fr; } }
+.tip-card {
+  border-radius: var(--radius);
+  padding: 18px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-top: 4px solid var(--accent);
+}
+.tip-card.gold { border-top-color: var(--gold); }
+.tip-card.blue { border-top-color: var(--blue); }
+.tip-card.green { border-top-color: var(--green); }
+.tip-card h3 { margin: 0 0 10px; font-size: 1rem; }
+.tip-card ul { margin: 0; padding-left: 18px; font-size: 0.87rem; }
+.tip-card li { margin-bottom: 6px; }
+
+/* Modal & Toast */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  max-width: 480px;
+  width: 100%;
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal-title { margin: 0 0 8px; font-size: 1.1rem; font-weight: 750; }
+.modal-body { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 120;
+  background: var(--text);
+  color: var(--bg);
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+.empty-state {
+  text-align: center;
+  padding: 36px 20px;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+</style>
+</head>
+<body class="density-normal">
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">S</div>
+        <div>
+          <div class="brand-title">Lịch Sử 12 · Ôn Tập CK1</div>
+          <div class="brand-sub">80 câu tinh gọn (lọc trùng) · Lý thuyết Bài 6 · Dòng thời gian &amp; Bẫy đề</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="seg-group" role="group" aria-label="Chế độ làm bài">
+          <button type="button" class="seg-btn active" id="btnModePractice">Luyện tập</button>
+          <button type="button" class="seg-btn" id="btnModeExam">Thi thử (45p)</button>
+        </div>
+
+        <span class="exam-timer" id="examTimerBox" style="display:none;">⏱ <span id="examClock">45:00</span></span>
+        <button type="button" class="tool-btn primary" id="btnSubmitExam" style="display:none;">Nộp bài</button>
+
+        <button type="button" class="tool-btn" id="btnShuffle" title="Trộn thứ tự câu hỏi và đáp án">🔀 Trộn đề</button>
+
+        <div class="seg-group" role="group" aria-label="Mật độ hiển thị">
+          <button type="button" class="seg-btn" data-density="compact">Gọn</button>
+          <button type="button" class="seg-btn active" data-density="normal">Chuẩn</button>
+          <button type="button" class="seg-btn" data-density="relaxed">Thoáng</button>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="Cỡ chữ">
+          <button type="button" class="seg-btn" id="btnFontDown">A-</button>
+          <button type="button" class="seg-btn" id="btnFontReset">A</button>
+          <button type="button" class="seg-btn" id="btnFontUp">A+</button>
+        </div>
+
+        <button type="button" class="tool-btn" id="btnTheme">🌙 Tối</button>
+      </div>
+    </div>
+
+    <nav class="tabs-bar" id="tabsBar" aria-label="Các phần ôn tập">
+      <button type="button" class="tab-btn active" data-tab="mcq">Phần I · Trắc nghiệm <span class="tab-badge">74</span></button>
+      <button type="button" class="tab-btn" data-tab="tf">Phần II · Đúng – Sai <span class="tab-badge">6</span></button>
+      <button type="button" class="tab-btn" data-tab="essay">Phần III · Tự luận <span class="tab-badge">4</span></button>
+      <button type="button" class="tab-btn" data-tab="theory">Lý thuyết Bài 6 &amp; So sánh</button>
+      <button type="button" class="tab-btn" data-tab="timeline">Dòng thời gian</button>
+      <button type="button" class="tab-btn" data-tab="flash">Ôn mốc nhanh</button>
+      <button type="button" class="tab-btn" data-tab="tips">Mẹo &amp; Bẫy đề</button>
+    </nav>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="main-col" id="mainCol"></section>
+  <aside class="sidebar" id="sidebarCol"></aside>
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <h3 class="modal-title" id="modalTitle">Xác nhận</h3>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const MCQ_DATA = [{"id": "m1", "lesson": 1, "q": "Hiến chương của Liên hợp quốc được thông qua tại hội nghị nào?", "opts": ["Hội nghị Ianta.", "Hội nghị Xan Phranxico.", "Hội nghị Luân Đôn.", "Hội nghị Têhêran."], "ans": "B", "note": "Tại Xan Phran-xi-xcô, đại biểu 50 nước thông qua Hiến chương ngày 25/6/1945 và kí ngày 26/6. Hội nghị I-an-ta trước đó đã thống nhất chủ trương thành lập Liên hợp quốc."}, {"id": "m2", "lesson": 1, "q": "Nội dung nào không phải là mục đích của tổ chức Liên hợp quốc?", "opts": ["Duy trì hòa bình và an ninh thế giới và tiến hành hợp tác quốc tế giữa các nước.", "Phát triển các mối quan hệ hữu nghị giữa các dân tộc.", "Trung tâm điều hoà các hoạt động quốc tế vì mục tiêu chung.", "Không can thiệp vào công việc nội bộ của bất kì nước nào."], "ans": "D", "note": "Đề hỏi điều KHÔNG thuộc mục đích. Không can thiệp vào công việc nội bộ là nguyên tắc ứng xử quy định tại Điều 2 của Hiến chương. Các mục đích được nêu ở Điều 1."}, {"id": "m3", "lesson": 1, "q": "Liên Hợp quốc hoạt động không dựa trên nguyên tắc nào sau đây?", "opts": ["Duy trì hợp tác cùng có lợi với các tổ chức quốc tế và khu vực.", "Tôn trọng các nghĩa vụ quốc tế và luật pháp quốc tế.", "Không dùng vũ lực hoặc đe doạ vũ lực trong quan hệ quốc tế.", "Không can thiệp vào công việc nội bộ của bất kì nước nào"], "ans": "A", "note": "Hợp tác với tổ chức khu vực là một cách triển khai hoạt động. Ba phương án còn lại đều thể hiện các nguyên tắc của Hiến chương về nghĩa vụ quốc tế, sử dụng vũ lực và công việc nội bộ."}, {"id": "m4", "lesson": 1, "q": "Nhận xét nào dưới đây là đúng nhất về vai trò của Liên hợp quốc trước những biến động của tình hình thế giới hiện nay?", "opts": ["Duy trì hoà bình, an ninh quốc tế đồng thời tăng cường quan hệ hữu nghị giao lưu, hợp tác giữa các nước thành viên trên nhiều lĩnh vực.", "Thúc đẩy các mối quan hệ giao lưu, hợp tác giữa các nước thành viên trên nhiều lĩnh vực.", "Ngăn chặn các đại dịch đe dọa sức khỏe loài người.", "Bảo vệ các di sản thế giới, cứu trợ nhân đạo."], "ans": "A", "note": "A bao quát cả nhiệm vụ giữ gìn hòa bình lẫn phát triển quan hệ hữu nghị, hợp tác. Các phương án khác chỉ nêu một phần hoạt động của Liên hợp quốc."}, {"id": "m5", "lesson": 1, "q": "Đâu là ý nghĩa của việc Việt Nam được bầu làm Ủy viên không thường trực Hội đồng Bảo an Liên hợp quốc trong các năm 2008 và 2019?", "opts": ["Nền kinh tế Việt Nam có sự phát triển vượt bậc.", "Tình hình an ninh - chính trị tương đối ổn định.", "Việt Nam đã xoá bỏ được tình trạng tham nhũng.", "Vị thế, uy tín được nâng cao trên trường quốc tế."], "ans": "D", "note": "Đại hội đồng bầu các ủy viên không thường trực. Việc Việt Nam được nhiều nước tín nhiệm cho thấy vị thế quốc tế của Việt Nam được nâng cao."}, {"id": "m6", "lesson": 1, "q": "Nội dung nào là cơ sở để tổ chức Liên hợp quốc đề ra nguyên tắc “Giải quyết các tranh chấp quốc tế bằng biện pháp hòa bình”?", "opts": ["Hòa bình là nguyện vọng, xu thế của các dân tộc trên thế giới.", "Hòa bình là điều kiện quyết định để duy trì chế độ chính trị.", "Mục đích của Liên hợp quốc là cân bằng lợi ích của các nước.", "Tranh chấp, xung đột xảy ra ở hầu hết các khu vực trên thế giới."], "ans": "A", "note": "Sau hai cuộc thế chiến, các dân tộc mong muốn tránh một cuộc chiến mới. Giải quyết tranh chấp bằng thương lượng giúp hạn chế nguy cơ xung đột lan rộng."}, {"id": "m7", "lesson": 1, "q": "Một trong những biểu hiện duy trì hòa bình và an ninh quốc tế của Liên hợp quốc là", "opts": ["thông qua cơ quan chuyên môn thúc đẩy sự phát triển kinh tế.", "ngăn chặn không để xảy ra một cuộc chiến tranh thế giới mới.", "thực hiện nhiều dự án, chương trình hỗ trợ cải thiện đời sống.", "thực hiện các hoạt động chống biến đổi khí hậu và dịch bệnh."], "ans": "B", "note": "Thông qua trung gian hòa giải và gìn giữ hòa bình, Liên hợp quốc góp phần ngăn xung đột leo thang thành chiến tranh thế giới. Xung đột cục bộ vẫn có thể xảy ra."}, {"id": "m8", "lesson": 1, "q": "Hiệp ước cấm phổ biến vũ khí hạt nhân (1968), Công ước cấm vũ khí hóa học (1992), Công ước cấm vũ khí hạt nhân (2017) đã thể hiện được vai trò nào của Liên hợp quốc?", "opts": ["Duy trì hòa bình và an ninh quốc tế.", "Thúc đẩy phát triển kinh tế, văn hóa.", "Góp phần bảo đảm quyền con người.", "Thúc đẩy phát triển văn hóa và xã hội."], "ans": "A", "note": "Điểm chung của các văn kiện là hạn chế nguy cơ chiến tranh và bảo vệ an ninh chung. Đó là dấu hiệu để chọn nhóm nhiệm vụ về hòa bình, an ninh quốc tế."}, {"id": "m9", "lesson": 1, "q": "Một trong những nguyên tắc hoạt động của tổ chức Liên hợp quốc được quy định trong Hiến chương (1945) là", "opts": ["hợp tác phát triển có hiệu quả về kinh tế, văn hóa, xã hội.", "giải quyết các tranh chấp quốc tế bằng biện pháp hòa bình.", "thúc đẩy quan hệ hữu nghị giữa các quốc gia trên thế giới.", "đóng vai trò trung tâm điều hòa các hành động của các nước."], "ans": "B", "note": "Điều 2 của Hiến chương quy định các thành viên giải quyết tranh chấp bằng biện pháp hòa bình. Cần phân biệt nguyên tắc này với mục đích phát triển quan hệ hữu nghị."}, {"id": "m10", "lesson": 1, "q": "Một trong những vai trò của tổ chức Liên hợp quốc (1945) là", "opts": ["đảm bảo quyền con người và phát triển văn hóa xã hội.", "trực tiếp điều hành nền kinh tế của các quốc gia thành viên.", "xóa bỏ hoàn toàn chế độ phân biệt chủng tộc trên toàn cầu.", "chấm dứt mọi cuộc xung đột vũ trang ở khu vực Trung Đông."], "ans": "A", "note": "Tuyên ngôn Quốc tế Nhân quyền năm 1948 và các chương trình giáo dục, văn hóa của UNESCO là những ví dụ cụ thể. Các từ “hoàn toàn”, “mọi” ở C và D khiến nhận định vượt quá thực tế."}, {"id": "m11", "lesson": 1, "q": "Thực tiễn hoạt động của lực lượng Gìn giữ hòa bình Liên hợp quốc tại các điểm nóng như Nam Xu-đăng, Cộng hòa Trung Phi (trong đó có sự tham gia của Việt Nam) hiện nay chứng tỏ Liên hợp quốc đang", "opts": ["trực tiếp thay thế vai trò quản lý nhà nước của các quốc gia sở tại.", "trở thành một liên minh quân sự phòng thủ lớn nhất trên thế giới.", "nỗ lực ngăn chặn xung đột, hỗ trợ tái thiết và bảo vệ thường dân.", "áp đặt trật tự đơn cực do các nước lớn chi phối ở khu vực châu Phi."], "ans": "C", "note": "Lực lượng gìn giữ hòa bình có thể hỗ trợ thực hiện thỏa thuận hòa bình và bảo vệ dân thường theo nhiệm vụ được giao. Chính quyền sở tại vẫn đảm nhiệm việc quản lí đất nước."}, {"id": "m12", "lesson": 1, "q": "Một trong những lợi ích với Việt Nam khi gia nhập tổ chức Liên hợp quốc là", "opts": ["nâng cao năng lực, thể chế luật pháp và cải cách hành chính.", "giải quyết được tình trạng chênh lệch giàu nghèo ở các vùng,", "bảo đảm quyền con người và quyền của mọi công dân triệt để.", "bảo vệ môi trường trong sạch, giữ được cảnh quan hệ sinh thái."], "ans": "A", "note": "Qua các chương trình hợp tác, Việt Nam có thể tiếp nhận tư vấn và đào tạo để hoàn thiện pháp luật, nâng cao năng lực quản lí. Các vấn đề xã hội cần thời gian và nỗ lực trong nước để giải quyết."}, {"id": "m13", "lesson": 2, "q": "Hội nghị I-an-ta (2/1945) được tiến hành trong giai đoạn nào của Chiến tranh thế giới thứ hai?", "opts": ["Vừa mới kết thúc.", "Bùng nổ và lan rộng.", "Giai đoạn sắp kết thúc.", "Đang diễn ra ác liệt."], "ans": "C", "note": "Hội nghị diễn ra tháng 2/1945. Đức đầu hàng vào tháng 5 và Nhật đầu hàng vào tháng 8 năm đó, nên khi hội nghị họp, chiến tranh đang ở giai đoạn cuối."}, {"id": "m14", "lesson": 2, "q": "Quyết định nào sau đây không phải là của Hội nghị I-an-ta (2/1945)?", "opts": ["Thành lập tổ chức quốc tế là Liên hợp quốc.", "Thống nhất tiêu diệt tận gốc chủ nghĩa phát xít.", "Hình thành trật tự thế giới mới sau chiến tranh.", "Phân chia phạm vi ảnh hưởng của Liên Xô, Mỹ."], "ans": "C", "note": "Ba cường quốc thỏa thuận về việc tiêu diệt chủ nghĩa phát xít, thành lập Liên hợp quốc và phân chia phạm vi ảnh hưởng. Trật tự mới là hệ quả của các quyết định ấy."}, {"id": "m15", "lesson": 2, "q": "Trong những năm 1945 – 1991, quan hệ quốc tế chịu sự chi phối của trật tự thế giới nào sau đây?", "opts": ["Trật tự thế giới đa cực, nhiều trung tâm.", "Trật tự thế giới hai cực I-an-ta.", "Trật tự thế giới đơn cực do Mĩ đứng đầu.", "Trật tự thế giới Véc-xai – Oa-sinh-tơn."], "ans": "B", "note": "Trong phần lớn giai đoạn này, hai trung tâm quyền lực do Mĩ và Liên Xô đứng đầu chi phối quan hệ quốc tế. Đó là cơ sở của tên gọi “hai cực”."}, {"id": "m16", "lesson": 2, "q": "Một trong những nguyên nhân dẫn đến sự sụp đổ của Trật tự thế giới hai cực I-an-ta (1991) là", "opts": ["sự hình thành và phát triển mạnh mẽ của tổ chức Liên hợp quốc.", "thắng lợi của phong trào giải phóng dân tộc ở khu vực Mĩ La-tinh.", "sự suy giảm thế mạnh của cả Liên Xô và Mĩ do chạy đua vũ trang.", "tác động của cuộc khủng hoảng tài chính tiền tệ ở châu Á năm 1997."], "ans": "C", "note": "Cuộc chạy đua vũ trang kéo dài tiêu tốn nguồn lực của cả hai siêu cường, khiến khả năng duy trì thế đối đầu suy giảm. Khủng hoảng tài chính châu Á năm 1997 xảy ra sau mốc 1991."}, {"id": "m17", "lesson": 2, "q": "Nội dung nào sau đây phản ánh đúng bản chất của Trật tự thế giới hai cực I-an-ta được thiết lập sau Chiến tranh thế giới thứ hai?", "opts": ["Là sự bình đẳng tuyệt đối về quyền lợi giữa tất cả các quốc gia trên thế giới.", "Là kết quả của sự thỏa thuận phân chia phạm vi ảnh hưởng giữa các nước thắng trận.", "Là trật tự thế giới được thiết lập dựa trên cơ sở hợp tác toàn diện giữa Mĩ và Liên Xô.", "Là sự phân chia lại thuộc địa giữa các nước tư bản đế quốc sau chiến tranh."], "ans": "B", "note": "Các nước thắng trận thỏa thuận phân chia phạm vi ảnh hưởng sau chiến tranh. Từ đó hình thành hai cực do Mĩ và Liên Xô đứng đầu."}, {"id": "m18", "lesson": 2, "q": "Sự hình thành và sụp đổ của Trật tự thế giới hai cực I-an-ta để lại bài học kinh nghiệm nào sau đây cho các quốc gia trong quan hệ quốc tế hiện nay?", "opts": ["Cần tăng cường chạy đua vũ trang để tạo thế cân bằng chiến lược với các nước .", "Tuyệt đối không tham gia vào các tổ chức liên kết khu vực để giữ độc lập.", "Giải quyết bất đồng bằng đối thoại hòa bình, tránh đối đầu căng thẳng", "Chỉ tập trung phát triển công nghiệp quốc phòng nhằm bảo vệ vững chắc chủ quyền."], "ans": "C", "note": "Đối đầu kéo dài khiến cả hai bên hao tổn nguồn lực. Các cuộc gặp Xô – Mĩ cho thấy đối thoại có thể giúp giảm căng thẳng và tìm được giải pháp cho bất đồng."}, {"id": "m19", "lesson": 2, "q": "Đại diện những quốc gia nào sau đây tham dự hội nghị I-an-ta (2/1945)?", "opts": ["Liên Xô, Mỹ, Pháp.", "Liên Xô, Mỹ, Anh.", "Trung Quốc, Mỹ, Anh.", "Liên Xô, Anh, Pháp."], "ans": "B", "note": "Ba nguyên thủ dự hội nghị là Xta-lin của Liên Xô, Ru-dơ-ven của Mĩ và Sớc-sin của Anh. Pháp và Trung Quốc không dự hội nghị này."}, {"id": "m20", "lesson": 2, "q": "Năm 1989, tại đảo Man-ta, Mỹ và Liên Xô đã có hành động nào sau đây?", "opts": ["Tuyên bố chung về vũ khí chiến lược.", "Ký nhiều hiệp định thương mại tự do.", "Tuyên bố chấm dứt Chiến tranh lạnh.", "Cam kết hòa bình giữa Mỹ và Liên Xô."], "ans": "C", "note": "Tại Man-ta tháng 12/1989, lãnh đạo Mĩ và Liên Xô tuyên bố chấm dứt Chiến tranh lạnh. Cần phân biệt mốc này với sự tan rã của Liên Xô vào năm 1991."}, {"id": "m21", "lesson": 2, "q": "Sự kiện nào sau đây đánh dấu trật tự hai cực I-an-ta chấm dứt?", "opts": ["Liên Xô chính thức tan rã (12/1991).", "Chiến tranh lạnh kết thúc (1989).", "Bức tường Béc-lin sụp đổ (1989).", "Khủng hoảng năng lượng (1973)."], "ans": "A", "note": "Tháng 12/1991, Liên Xô tan rã, một trong hai cực không còn tồn tại. Đây là dấu mốc kết thúc trật tự hai cực I-an-ta."}, {"id": "m22", "lesson": 2, "q": "Xu thế hoà hoãn Đông-Tây xuất hiện có tác động như thế nào đến trật tự hai cực I-an-ta?", "opts": ["Đã xuất hiện xu thế đa cực.", "Các mâu thuẫn càng sâu sắc.", "Làm suy yếu trật tự hai cực.", "Đã củng cố trật tự hai cực."], "ans": "C", "note": "Trật tự hai cực dựa trên sự đối đầu giữa hai phe. Khi hai bên tăng cường tiếp xúc và thương lượng, thế đối đầu giảm, làm suy yếu cơ sở của trật tự này."}, {"id": "m23", "lesson": 2, "q": "Một trong những biểu hiện của xu thế hoà hoãn Đông - Tây là", "opts": ["các cuộc gặp gỡ cấp cao Xô - Mỹ.", "khủng hoảng năng lượng, dầu mỏ.", "Cách mạng Trung Quốc thắng lợi.", "sự vươn lên mạnh mẽ của Nhật Bản."], "ans": "A", "note": "Các cuộc gặp cấp cao tạo điều kiện cho hai bên trực tiếp thương lượng. Đây là dấu hiệu rõ của sự chuyển biến từ căng thẳng sang hòa hoãn."}, {"id": "m24", "lesson": 2, "q": "Đâu là nguyên nhân Mỹ và Liên Xô quyết định chấm dứt cuộc Chiến tranh lạnh (1947-1989)?", "opts": ["Sự vươn lên mạnh mẽ của Nhật Bản, Tây Âu.", "Các nước Cộng hoà trong liên bang đòi ly khai.", "Nước Mỹ khủng hoảng kinh tế, chính trị sâu sắc.", "Nhân dân hai nước đều phản đối Chiến tranh lạnh."], "ans": "A", "note": "Nhật Bản và Tây Âu vươn lên thành các trung tâm kinh tế lớn. Sức ép cạnh tranh thúc đẩy Mĩ và Liên Xô giảm đối đầu để tập trung củng cố sức mạnh trong nước."}, {"id": "m25", "lesson": 2, "q": "Sự ra đời của khối NATO (1949) và Tổ chức Hiệp ước Vác-sa-va (1955) dẫn đến hệ quả gì trong quan hệ quốc tế.", "opts": ["Đã đánh dấu sự phát triển vượt bậc của hai nước.", "Chấm dứt mối quan hệ đồng minh giữa Xô - Mỹ.", "Hàng loạt các tổ chức quân sự trên thế giới ra đời.", "Đánh dấu sự xác lập của cục diện hai cực, hai phe."], "ans": "D", "note": "NATO và Tổ chức Hiệp ước Vác-sa-va tập hợp các nước thuộc hai phe đối lập ở châu Âu. Sự ra đời của hai khối đánh dấu việc xác lập cục diện hai cực, hai phe."}, {"id": "m26", "lesson": 2, "q": "Nhân tố chủ yếu chi phối quan hệ quốc tế trong phần lớn nửa sau thế kỉ XX là", "opts": ["cục diện “Chiến tranh lạnh”.", "xu thế toàn cầu hóa.", "sự hình thành các liên minh kinh tế.", "sự ra đời các khối quân sự đối lập."], "ans": "A", "note": "Sự đối đầu Xô – Mĩ tác động tới việc tập hợp lực lượng và nhiều cuộc xung đột khu vực. Các liên minh quân sự là một biểu hiện của cục diện ấy."}, {"id": "m27", "lesson": 2, "q": "Một trong những nguyên nhân dẫn đến sự sụp đổ của Trật tự thế giới hai cực I-an-ta là do", "opts": ["Mỹ không còn là cường quốc số một thế giới.", "công cuộc cải tổ của Liên Xô thành công.", "sự vươn lên mạnh mẽ của nhiều nước trên thế giới.", "Nhật Bản vươn lên thành một cực đối đầu với Mỹ."], "ans": "C", "note": "Khi nhiều quốc gia gia tăng tiềm lực kinh tế và ảnh hưởng chính trị, Mĩ và Liên Xô ngày càng khó duy trì vai trò chi phối như trước."}, {"id": "m28", "lesson": 3, "q": "Nội dung nào sau đây phản ánh đúng xu thế phát triển của thế giới từ sau khi Chiến tranh lạnh chấm dứt?", "opts": ["Các quốc gia đều tập trung lấy phát triển quân sự làm trọng điểm.", "Trật tự thế giới đơn cực được xác lập trong quan hệ quốc tế.", "Mỹ nắm vai trò là siêu cường duy nhất chi phối quan hệ quốc tế", "Các nước điều chỉnh quan hệ theo hướng hòa hoãn, đối thoại, hợp tác"], "ans": "D", "note": "Sau Chiến tranh lạnh, nhiều nước điều chỉnh quan hệ để giảm căng thẳng, mở rộng hợp tác và tranh thủ điều kiện phát triển. Cạnh tranh giữa các nước vẫn tiếp diễn."}, {"id": "m29", "lesson": 3, "q": "Trật tự thế giới đa cực được hình thành sau khi", "opts": ["chiến tranh thế giới thứ hai kết thúc.", "Chiến tranh lạnh chấm dứt.", "xu thế hòa hoãn Đông – Tây xuất hiện.", "Mỹ phát động chiến tranh lạnh."], "ans": "B", "note": "Khi thế đối đầu giữa hai phe chấm dứt, nhiều trung tâm quyền lực có điều kiện gia tăng ảnh hưởng. Trật tự mới hình thành dần qua một quá trình."}, {"id": "m30", "lesson": 3, "q": "Sau Chiến tranh lạnh, một trong những mục tiêu của các quốc gia là", "opts": ["triệt tiêu cạnh tranh trong phát triển kinh tế.", "xây dựng nền kinh tế vững mạnh.", "xóa bỏ hoàn toàn hệ thống thuộc địa.", "khôi phục lại trật tự thế giới hai cực."], "ans": "B", "note": "Nền kinh tế vững mạnh tạo nguồn lực cho giáo dục, khoa học và nâng cao đời sống. Đó cũng là cơ sở để các nước tăng vị thế quốc tế."}, {"id": "m31", "lesson": 3, "q": "Sau khi chiến tranh lạnh chấm dứt, một trong những xu thế phát triển chính của thế giới là", "opts": ["đối thoại, hợp tác trong quan hệ quốc tế.", "hình thành trật tự thế giới mới đơn cực.", "ráo riết chuẩn bị chiến tranh toàn cầu.", "hạn chế tình trạng cạnh tranh giữa các nước."], "ans": "A", "note": "Đối thoại giúp các bên xử lí bất đồng, còn hợp tác giúp khai thác lợi ích chung. Hai hoạt động này trở thành xu thế nổi bật sau Chiến tranh lạnh."}, {"id": "m32", "lesson": 3, "q": "“Một trật tự thế giới mới có sự tham gia của các quốc gia, các trung tâm khác nhau, trong đó không có một quốc gia nào có quyền lực áp đảo ác quốc gia khác, chi phối sự phát triển của thế giới” là khái niệm về trật tự thế giới", "opts": ["hai cực Ianta.", "Vecxai-Oasinhtơn.", "đơn cực.", "đa cực."], "ans": "D", "note": "Từ khóa là sự tham gia của nhiều quốc gia và trung tâm có ảnh hưởng. “Đa cực” mô tả sự phân bố quyền lực giữa nhiều trung tâm đó."}, {"id": "m33", "lesson": 3, "q": "Một trong những xu thế phát triển chính của thế giới sau Chiến tranh lạnh là", "opts": ["xu thế đa cực.", "xu thế đơn cực.", "xu thế hòa hoãn.", "xu thế hòa giải."], "ans": "A", "note": "Sự gia tăng vai trò của EU, Trung Quốc, Ấn Độ và các trung tâm khác cho thấy quyền lực thế giới ngày càng phân tán."}, {"id": "m34", "lesson": 3, "q": "Nội dung nào sau đây là biểu hiện của xu thế đa cực?", "opts": ["Sự gia tăng sức mạnh, tầm ảnh hưởng và vị thế kinh tế, chính trị...của các nước lớn.", "Các nước tăng cường chạy đua về kinh tế và quân sự, hình thành các liên minh lớn.", "Sự vươn lên mạnh mẽ của Trung Quốc, đe doạ đến vị trí số một của Mỹ.", "Các nước trong khối NATO liên kết với nhau tạo ra sức mạnh quân sự vượt trội."], "ans": "A", "note": "A bao quát sự gia tăng ảnh hưởng của nhiều nước lớn trên nhiều lĩnh vực. C chỉ đề cập riêng tới tương quan giữa Trung Quốc và Mĩ nên có phạm vi hẹp hơn."}, {"id": "m35", "lesson": 3, "q": "Sau khi Chiến tranh lạnh chấm dứt (1991), hầu hết các quốc gia trên thế giới đều điều chỉnh chiến lược phát triển theo hướng", "opts": ["lấy phát triển quân sự làm trọng điểm.", "lấy phát triển kinh tế làm trọng điểm.", "thành lập các liên minh quân sự đối đầu.", "cô lập về kinh tế, đóng cửa với bên ngoài."], "ans": "B", "note": "Khi áp lực đối đầu giữa hai phe giảm, các nước ưu tiên tăng trưởng, đổi mới công nghệ và nâng cao năng lực cạnh tranh. Kinh tế trở thành trọng điểm trong chiến lược phát triển."}, {"id": "m36", "lesson": 4, "q": "Hiệp hội các quốc gia Đông Nam Á (ASEAN) ra đời trong bối cảnh", "opts": ["khi Mĩ bắt đầu chiến tranh xâm lược Việt Nam.", "khi Mĩ đã rút khỏi cuộc chiến tranh xâm lược Việt Nam.", "nhiều nước muốn hạn chế ảnh hưởng của các cường quốc bên ngoài.", "sau khi các nước đã phát triển mạnh."], "ans": "C", "note": "Trong bối cảnh Chiến tranh lạnh, nhiều nước Đông Nam Á muốn tăng khả năng tự chủ. Liên kết khu vực giúp họ có tiếng nói chung trước ảnh hưởng của các cường quốc."}, {"id": "m37", "lesson": 4, "q": "Tổ chức Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập (8-1967) trong bối cảnh nào sau đây?", "opts": ["Xu thế toàn cầu hóa đã phát triển mạnh mẽ trên phạm vi toàn thế giới.", "Tất cả các nước Đông Nam Á đều đã giành được độc lập hoàn toàn.", "Nhu cầu hợp tác để hạn chế ảnh hưởng của các cường quốc bên ngoài.", "Chiến tranh lạnh đã kết thúc, trật tự hai cực I-an-ta hoàn toàn sụp đổ."], "ans": "C", "note": "Hợp tác giúp các nước Đông Nam Á cùng giải quyết khó khăn và tăng khả năng tự chủ. Năm 1967, Chiến tranh lạnh vẫn đang diễn ra."}, {"id": "m38", "lesson": 4, "q": "Quốc gia nào sau đây trở thành thành viên thứ 10 của Hiệp hội các quốc gia Đông Nam Á (ASEAN) vào năm 1999?", "opts": ["Cam-pu-chia.", "Việt Nam.", "Mi-an-ma.", "Bru-nây."], "ans": "A", "note": "Cam-pu-chia gia nhập ngày 30/4/1999, sau Lào và Mi-an-ma năm 1997. Sự kiện này đánh dấu bước mở rộng từ ASEAN 5 lên ASEAN 10."}, {"id": "m39", "lesson": 4, "q": "Thúc đẩy hợp tác, tích cực giúp đỡ lẫn nhau về kinh tế, xã hội, văn hoá, khoa học, kĩ thuật, đó là", "opts": ["nguyên tắc của Hiệp hội các nước Đông Nam Á.", "tiêu chí hoạt động của Hiệp hội các nước Đông Nam Á.", "mục đích thành lập của Hiệp hội các nước Đông Nam Á.", "tôn chỉ của Hiệp hội các nước Đông Nam Á."], "ans": "C", "note": "Tuyên bố Băng Cốc năm 1967 nêu những việc các nước muốn cùng thực hiện, trong đó có hợp tác và giúp đỡ lẫn nhau. Đó là mục đích thành lập ASEAN."}, {"id": "m40", "lesson": 4, "q": "Thành viên thứ 6 của ASEAN là", "opts": ["Việt Nam.", "Mi-an-ma.", "Lào.", "Bru-nây."], "ans": "D", "note": "Năm 1967, ASEAN có 5 thành viên sáng lập. Bru-nây gia nhập tháng 1/1984, trở thành thành viên thứ sáu. Việt Nam gia nhập năm 1995."}, {"id": "m41", "lesson": 4, "q": "Từ khi thành lập đến nay, tổ chức ASEAN đã trải qua mấy giai đoạn phát triển chính", "opts": ["2", "3", "4", "5"], "ans": "C", "note": "Theo cách phân kì của bài học, bốn giai đoạn là 1967–1976, 1976–1999, 1999–2015 và từ năm 2015. Các mốc gắn với Hiệp ước Ba-li, ASEAN 10 và Cộng đồng ASEAN."}, {"id": "m42", "lesson": 4, "q": "Một trong những mục đích thành lập của tổ chức ASEAN là", "opts": ["đưa Đông Nam Á trở thành số 1 thế giới.", "xây dựng khối tư bản chủ nghĩa phát triển.", "thúc đẩy sự hợp tác toàn diện, thống nhất.", "thúc đẩy hoà bình - ổn định của khu vực."], "ans": "D", "note": "Tuyên bố Băng Cốc xác định hòa bình và ổn định khu vực là mục tiêu chung. Môi trường ổn định giúp các thành viên hợp tác phát triển."}, {"id": "m43", "lesson": 4, "q": "Yếu tố nào có ý nghĩa quyết định đến quá trình mở rộng thành viên của ASEAN?", "opts": ["Chiến tranh lạnh chấm dứt.", "Xu thế hòa hoãn Đông Tây", "Nhu cầu hợp tác của các nước trong khu vực", "Vấn đề Campuchia được giải quyết."], "ans": "C", "note": "Nhu cầu hợp tác của chính các nước tạo động lực lâu dài cho quá trình mở rộng. Những thay đổi quốc tế tạo điều kiện để nhu cầu ấy được thực hiện."}, {"id": "m44", "lesson": 4, "q": "Việc mở rộng thành viên của tổ chức Hiệp hội các quốc gia Đông Nam Á (ASEAN) diễn ra lâu dài và đầy trở ngại do", "opts": ["tác động của cuộc Chiến tranh Lạnh và vấn đề Campuchia đã đẩy các nước xa nhau.", "nguyên tắc hoạt động của ASEAN không phù hợp với một số nước.", "sự khác biệt về văn hóa, tôn giáo giữa các quốc gia dân tộc.", "các nước thực hiện những chiến lược phát triển kinh tế khác nhau."], "ans": "A", "note": "Sự phân tuyến trong Chiến tranh lạnh và bất đồng về vấn đề Cam-pu-chia khiến quan hệ giữa các nhóm nước trong khu vực căng thẳng, làm chậm tiến trình mở rộng."}, {"id": "m45", "lesson": 4, "q": "Nội dung nào sau đây phản ánh đúng điểm khác của Hiệp hội các quốc gia Đông Nam Á (ASEAN) giai đoạn 1976 - 1999 so với giai đoạn 1967 - 1976?", "opts": ["Triển khai và hiện thực hóa các mục tiêu của Cộng đồng ASEAN.", "Phát triển mạnh về tổ chức, giải quyết nhiều vấn đề chính trị lớn.", "Thúc đẩy tăng trưởng kinh tế, tiến bộ xã hội và phát triển văn hoá.", "Giúp đỡ lẫn nhau đào tạo và cung cấp các phương tiện nghiên cứu."], "ans": "B", "note": "Giai đoạn sau năm 1976 nổi bật với việc mở rộng từ 5 lên 10 thành viên và tham gia giải quyết vấn đề Cam-pu-chia. Hợp tác kinh tế, văn hóa đã được đề ra từ năm 1967."}, {"id": "m46", "lesson": 5, "q": "Ý tưởng về xây dựng Cộng đồng ASEAN được khởi nguồn từ khi", "opts": ["các nước ASEAN kí kết Hiệp ước Ba-li (1976).", "thành lập tổ chức ASEAN (1967) tại Thái Lan.", "tổ chức ASEAN có đủ 10 nước thành viên (1999).", "“vấn đề Cam-pu-chia” được giải quyết (1991)."], "ans": "B", "note": "Tuyên bố Băng Cốc năm 1967 đã đề cập mong muốn xây dựng một cộng đồng các quốc gia Đông Nam Á hòa bình và thịnh vượng. Đó là nguồn gốc của ý tưởng. Cần chú ý từ “khởi nguồn”. Ý tưởng đã xuất hiện trong Tuyên bố thành lập ASEAN ở Thái Lan năm 1967, trước khi được chính thức khẳng định năm 1997."}, {"id": "m47", "lesson": 5, "q": "Ý tưởng xây dựng Cộng đồng ASEAN chính thức được khẳng định trong văn kiện nào sau đây?", "opts": ["Tuyên bố Băng Cốc (1967).", "Hiệp ước Ba-li (1976).", "Tầm nhìn ASEAN 2020 (1997).", "Hiến chương ASEAN (2007)."], "ans": "C", "note": "Năm 1997, văn kiện Tầm nhìn ASEAN 2020 chính thức khẳng định định hướng xây dựng cộng đồng. Số 2020 trong tên văn kiện là năm hướng tới."}, {"id": "m48", "lesson": 5, "q": "Cộng đồng ASEAN được xây dựng dựa trên ba trụ cột chính là Cộng đồng Chính trị – An ninh, Cộng đồng Kinh tế và", "opts": ["Cộng đồng Văn hóa – Xã hội.", "Cộng đồng Khoa học – Công nghệ.", "Cộng đồng Quốc phòng – An ninh.", "Cộng đồng Giáo dục – Đào tạo."], "ans": "A", "note": "Trụ cột Văn hóa – Xã hội hướng tới phát triển con người và gắn kết cộng đồng. Giáo dục, khoa học là những lĩnh vực hợp tác trong khuôn khổ rộng hơn."}, {"id": "m49", "lesson": 5, "q": "Năm 2015, các nhà lãnh đạo ASEAN kí kết Tuyên bố Cua-la Lăm-pơ, đánh dấu sự ra đời của tổ chức nào sau đây?", "opts": ["Hiệp hội các quốc gia Đông Nam Á.", "Cộng đồng ASEAN.", "Liên minh vì sự tiến bộ Đông Nam Á.", "Tổ chức phòng thủ Đông Nam Á."], "ans": "B", "note": "Tuyên bố Cua-la Lăm-pơ năm 2015 đánh dấu việc thành lập Cộng đồng ASEAN. Bản thân Hiệp hội ASEAN đã ra đời từ năm 1967. Các nhà lãnh đạo kí tuyên bố ngày 22/11/2015. Cộng đồng ASEAN chính thức hình thành ngày 31/12/2015. Hai mốc này cùng thuộc năm 2015."}, {"id": "m50", "lesson": 5, "q": "Hội nghị cấp cao ASEAN không chính thức được tổ chức tại Ma-lai-xi-a (1997) đã thông qua văn kiện quan trọng nào sau đây?", "opts": ["Tuyên bố Băng Cốc.", "Tuyên bố Cua-la Lăm-pơ.", "Hiến chương ASEAN.", "Tầm nhìn ASEAN 2020."], "ans": "D", "note": "Tại hội nghị cấp cao không chính thức lần thứ hai ở Ma-lai-xi-a năm 1997, các nhà lãnh đạo thông qua Tầm nhìn ASEAN 2020 để định hướng phát triển khu vực."}, {"id": "m51", "lesson": 5, "q": "“Toàn bộ Đông Nam Á sẽ là một cộng đồng ASEAN, nhận thức được các mối liên hệ lịch sử của mình, hiểu rõ di sản văn hoá của mình và gắn bó với nhau bằng một bản sắc chung của khu vực” là một trong những nội dung quan trọng của văn kiện nào sau đây?", "opts": ["Tầm nhìn ASEAN 2020.", "Hiệp ước Ba-li.", "Tuyên bố về sự hoà hợp ASEAN.", "Tuyên bố Băng Cốc."], "ans": "A", "note": "Cụm từ về tương lai của toàn Đông Nam Á và ý thức gắn bó cộng đồng thể hiện viễn cảnh được nêu trong Tầm nhìn ASEAN 2020."}, {"id": "m52", "lesson": 5, "q": "Nội dung nào sau đây là mục tiêu của các nước Đông Nam Á khi đề ra và xây dựng Cộng đồng ASEAN?", "opts": ["Tiến tới thành lập một nghị viện chung cho các nước trong khu vực.", "Thúc đẩy thành lập một liên minh về chính trị, quân sự và ngoại giao.", "Xây dựng một tổ chức hợp tác liên chính phủ có liên kết sâu rộng.", "Hạn chế triệt để ảnh hưởng của các cường quốc đối với khu vực."], "ans": "C", "note": "Các chính phủ thành viên phối hợp chính sách và tăng liên kết trên nhiều lĩnh vực, đồng thời vẫn giữ chủ quyền quốc gia. Đó là tính chất hợp tác liên chính phủ."}, {"id": "m53", "lesson": 5, "q": "Nội dung nào sau đây là một trong những mục tiêu xây dựng Cộng đồng ASEAN?", "opts": ["Thiết lập quan hệ hợp tác chiến lược với tất cả các tổ chức liên kết kinh tế thế giới.", "Đưa ASEAN trở thành một cộng đồng với chính sách đối ngoại và an ninh chung.", "Tạo ra một cộng đồng ASEAN cạnh tranh hiệu quả với các tổ chức hợp tác khu vực.", "Đưa ASEAN trở thành một cộng đồng với ba trụ cột có mức độ liên kết sâu rộng hơn."], "ans": "D", "note": "Ba trụ cột Chính trị – An ninh, Kinh tế và Văn hóa – Xã hội cùng hướng tới liên kết sâu rộng. Các nước thành viên vẫn tự quyết định chính sách đối ngoại của mình."}, {"id": "m54", "lesson": 5, "q": "Kế hoạch xây dựng Cộng đồng ASEAN được đề ra trong văn bản nào sau đây?", "opts": ["Tầm nhìn ASEAN 2020.", "Tuyên bố Cua-la Lăm-pơ (1971).", "Tuyên bố Băng Cốc (1967).", "Lộ trình xây dựng Cộng đồng ASEAN (2009 - 2015)."], "ans": "D", "note": "Lộ trình 2009–2015 cụ thể hóa kế hoạch xây dựng từng trụ cột. Tầm nhìn ASEAN 2020 chủ yếu xác định định hướng dài hạn."}, {"id": "m55", "lesson": 5, "q": "Cộng đồng ASEAN được xây dựng dựa trên một trong những trụ cột nào sau đây?", "opts": ["Cộng đồng Chính trị - An ninh ASEAN.", "Cộng đồng Quân sự - An ninh ASEAN.", "Cộng đồng Khoa học kĩ thuật - Giáo dục ASEAN.", "Cộng đồng Quốc phòng - An ninh ASEAN."], "ans": "A", "note": "Tên chính thức của trụ cột này là Cộng đồng Chính trị – An ninh ASEAN, viết tắt APSC. Hai trụ cột còn lại là Kinh tế và Văn hóa – Xã hội."}, {"id": "m56", "lesson": 5, "q": "Hoạt động của Cộng đồng Kinh tế ASEAN có tác động nào sau đây đến thị trường các nước?", "opts": ["Thúc đẩy sự độc quyền về hàng hoá các nước.", "Thúc đẩy chính sách cạnh tranh về kinh tế.", "Hạn chế sự phát triển của thương mại điện tử.", "Vấn đề sở hữu trí tuệ không được đảm bảo."], "ans": "B", "note": "Khi thị trường khu vực liên kết chặt hơn, doanh nghiệp từ nhiều nước cùng tham gia. Chính sách cạnh tranh giúp hạn chế độc quyền và tạo môi trường kinh doanh công bằng."}, {"id": "m57", "lesson": 5, "q": "Nhận định nào sau đây đúng khi đánh giá về triển vọng của Cộng đồng ASEAN", "opts": ["trở thành một trong những khu vực phát triển năng động bậc nhất thế giới.", "quá trình nhất thể hóa của Cộng đồng ASEAN diễn ra trong tương lai gần.", "đã xây dựng cộng đồng Chính trị - An ninh để trở thành đối trọng với Mỹ.", "Trung Quốc đang tìm mọi cách chia rẽ Cộng đồng ASEAN liên kết với Mỹ.."], "ans": "A", "note": "Thị trường rộng, lực lượng lao động dồi dào và mạng lưới liên kết kinh tế tạo điều kiện để ASEAN phát triển năng động. Nhất thể hóa trong tương lai gần là dự đoán thiếu cơ sở."}, {"id": "m58", "lesson": 5, "q": "Nội dung nào sau đây là thách thức Việt Nam phải ứng phó khi tham gia vào Cộng đồng ASEAN?", "opts": ["Nguy cơ đương đầu với Trung Quốc trên Biển Đông.", "Sự cạnh tranh quyết liệt của các nước trong khu vực.", "Tình trạng tham nhũng, lãng phí, quan liêu tăng lên.", "Mâu thuẫn tôn giáo, sắc tộc, lãnh thổ có thể bùng nổ."], "ans": "B", "note": "Hội nhập mở rộng thị trường cho hàng Việt Nam, đồng thời tạo điều kiện cho hàng hóa các nước khác tiếp cận người tiêu dùng Việt Nam. Doanh nghiệp phải cạnh tranh về giá và chất lượng."}, {"id": "m59", "lesson": 6, "q": "Một trong những địa phương giành được chính quyền sớm nhất trong Tổng khởi nghĩa tháng Tám năm 1945 là", "opts": ["Thanh Hóa.", "Quảng Nam.", "Hưng Yên.", "Cao Bằng"], "ans": "B", "note": "Ngày 18/8/1945, Quảng Nam cùng Bắc Giang, Hải Dương và Hà Tĩnh giành chính quyền ở tỉnh lị. Trong bốn lựa chọn, chỉ Quảng Nam thuộc nhóm này."}, {"id": "m60", "lesson": 6, "q": "Một trong những địa phương giành chính quyền sau cùng trong Tổng khởi nghĩa tháng Tám năm 1945 là", "opts": ["Cần Thơ.", "Hà Tiên.", "Móng Cái.", "Lai Châu."], "ans": "B", "note": "Hà Tiên và Đồng Nai Thượng giành chính quyền ngày 28/8/1945. Đây là hai địa phương cuối cùng trong tiến trình Tổng khởi nghĩa theo bài học."}, {"id": "m61", "lesson": 6, "q": "Ngày 13/8/1945, Trung ương Đảng và Tổng bộ Việt Minh đã thông qua quyết định nào dưới đây?", "opts": ["Quyết định khởi nghĩa ở Hà Nội.", "Đã phát động cao trào kháng Nhật.", "Phát lệnh Tổng khởi nghĩa cả nước.", "Thống nhất lực lượng vũ Việt Nam."], "ans": "C", "note": "Ngày 13/8/1945, Trung ương Đảng và Tổng bộ Việt Minh thành lập Ủy ban Khởi nghĩa toàn quốc. Ngay đêm ấy, Ủy ban ban bố Quân lệnh số 1, phát lệnh Tổng khởi nghĩa."}, {"id": "m62", "lesson": 6, "q": "Thời cơ khách quan thuận lợi của Cách mạng tháng Tám là sự kiện nào sau đây?", "opts": ["Nhật đảo chính lật đổ Pháp trên toàn Đông Dương (9/3/1945).", "Mỹ ném hai quả bom nguyên tử xuống Nhật (6, 9/8/1945).", "Đức đã đầu hàng quân Đồng minh vô điều kiện (9/5/1945).", "Phát xít Nhật đầu hàng Đồng minh vô điều kiện (15/8/1945)."], "ans": "D", "note": "Nhật đầu hàng khiến chính quyền thân Nhật ở Đông Dương hoang mang, trong khi quân Đồng minh chưa vào giải giáp quân Nhật. Khoảng thời gian ngắn này tạo thời cơ thuận lợi để giành chính quyền."}, {"id": "m63", "lesson": 6, "q": "Sự kiện nào sau đây đánh dấu nước Việt Nam Dân chủ Cộng hòa được thành lập.", "opts": ["Hồ Chí Minh đọc Tuyên ngôn độc lập (2/9/1945).", "Đại hội quốc dân họp ở Tân Trào (8/1945).", "Hội nghị đại biểu toàn quốc của Đảng (8/1945)", "Tiến hành Tổng tuyển cử bầu Quốc hội (1/1946)."], "ans": "A", "note": "Ngày 2/9/1945 tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, tuyên bố trước quốc dân và thế giới sự ra đời của nước Việt Nam Dân chủ Cộng hòa."}, {"id": "m64", "lesson": 6, "q": "Tổ chức cách mạng nào sau đây đã lãnh đạo nhân dân ta tiến hành cuộc Cách mạng tháng Tám giành được thắng lợi?", "opts": ["Đảng Cộng sản Đông Dương.", "Đảng Cộng sản Việt Nam.", "Đảng Lao động Việt Nam.", "Việt Nam Quốc dân đảng."], "ans": "A", "note": "Tháng 8/1945, tên của đảng lãnh đạo cách mạng là Đảng Cộng sản Đông Dương. Tên Đảng Lao động Việt Nam được sử dụng từ năm 1951."}, {"id": "m65", "lesson": 6, "q": "Sự kiện nào dưới đây đánh dấu chế độ phong kiến ở Việt Nam đã sụp đổ hoàn toàn?", "opts": ["Giành được chính quyền ở Hà Nội.", "Vua Bảo Đại đã tuyên bố thoái vị.", "Khởi nghĩa thắng lợi trong cả nước.", "Hồ Chí Minh đọc Tuyên ngôn Độc lập."], "ans": "B", "note": "Ngày 30/8/1945, Bảo Đại làm lễ thoái vị tại Huế. Việc vị vua cuối cùng trao lại quyền lực đánh dấu sự chấm dứt chế độ quân chủ ở Việt Nam. Cần phân biệt hai mốc. Ngày 30/8, Bảo Đại thoái vị, chấm dứt chế độ quân chủ. Ngày 2/9, Chủ tịch Hồ Chí Minh tuyên bố thành lập nhà nước mới."}, {"id": "m66", "lesson": 6, "q": "Thắng lợi nào của nhân dân Việt Nam đã góp phần xóa bỏ chủ nghĩa phát xít trên thế giới?", "opts": ["Cách mạng tháng Tám 1945.", "Hiệp định Giơ ne vơ được ký.", "Hiệp định Pa-ris được ký kết.", "Chính quyền Xô viết thành lập."], "ans": "A", "note": "Cách mạng tháng Tám lật đổ bộ máy chính quyền thân Nhật tại Việt Nam, góp phần vào thắng lợi chung của các dân tộc chống chủ nghĩa phát xít trong năm 1945."}, {"id": "m67", "lesson": 6, "q": "Trong cuộc Cách mạng tháng Tám (1945) nhân dân Việt Nam đã giành lại chính quyền từ trong tay kẻ thù nào?", "opts": ["Nhật.", "Anh.", "Pháp.", "Mỹ."], "ans": "A", "note": "Ngày 9/3/1945, Nhật đảo chính Pháp và độc chiếm Đông Dương. Vì vậy, khi Tổng khởi nghĩa diễn ra, nhân dân Việt Nam giành chính quyền từ tay Nhật và bộ máy thân Nhật."}, {"id": "m68", "lesson": 6, "q": "Thắng lợi của nhân dân Việt Nam trong Cách mạng tháng Tám đã có tác động như thế nào đến phong trào cách mạng thế giới?", "opts": ["Làm thất bại chiến lược toàn cầu của Mỹ.", "Cổ vũ phong trào cách mạng trên thế giới.", "Góp phần cho sự ra đời của hơn 100 nước.", "Xây dựng vững chắc thành trì cách mạng."], "ans": "B", "note": "Thắng lợi của một dân tộc thuộc địa cho thấy khả năng tự giành độc lập, qua đó cổ vũ phong trào giải phóng dân tộc ở nhiều nước."}, {"id": "m69", "lesson": 6, "q": "Người viết bản “Tuyên ngôn Độc lập” của nước Việt Nam Dân chủ Cộng hoà là ai?", "opts": ["Trần Phú.", "Hồ Chí Minh.", "Trường Chinh.", "Phạm Văn Đồng."], "ans": "B", "note": "Cuối tháng 8/1945, tại nhà số 48 Hàng Ngang, Hà Nội, Hồ Chí Minh soạn thảo Tuyên ngôn Độc lập. Người đọc văn kiện này ngày 2/9/1945."}, {"id": "m70", "lesson": 6, "q": "Những địa phương nào sau đây giành chính quyền ở tỉnh lị sớm nhất trong Cách mạng tháng Tám năm 1945 ở Việt Nam?", "opts": ["Bắc Giang, Hải Dương, Hải Phòng và Thanh Hoá.", "Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam.", "Thủ đô Hà Nội, Hải Phòng, Huế và Quảng Nam.", "Thủ đô Hà Nội, Huế, Sài Gòn và Đồng Nai Thượng."], "ans": "B", "note": "Cả bốn tỉnh trong phương án B đều giành chính quyền ở tỉnh lị ngày 18/8/1945. Hà Nội, Huế và Sài Gòn lần lượt giành chính quyền vào các ngày 19, 23 và 25/8. Ngày 18/8, bốn tỉnh giành chính quyền ở tỉnh lị sớm nhất gồm hai tỉnh Bắc Bộ là Bắc Giang, Hải Dương và hai tỉnh Trung Bộ là Hà Tĩnh, Quảng Nam."}, {"id": "m71", "lesson": 6, "q": "Địa phương giành chính quyền cuối cùng trong Cách mạng tháng Tám năm 1945 ở Việt Nam là", "opts": ["Huế và Sài Gòn.", "Hà Nội và Huế.", "Bắc Giang và Hà Tình.", "Hà Tiên và Đồng Nai Thượng."], "ans": "D", "note": "Ngày 28/8/1945, Hà Tiên và Đồng Nai Thượng giành chính quyền. Bắc Giang và Hà Tĩnh thuộc nhóm sớm nhất, trước đó 10 ngày."}, {"id": "m72", "lesson": 6, "q": "Ngày 2-9-1945, tại Quảng trường Ba Đình (Hà Nội), Chủ tịch Hồ Chí Minh đã đọc bản Tuyên ngôn Độc lập, tuyên bố sự ra đời của", "opts": ["Mặt trận Việt Nam Độc lập Đồng minh.", "nước Việt Nam Dân chủ Cộng hòa.", "nước Cộng hòa Xã hội chủ nghĩa Việt Nam.", "Đảng Cộng sản Đông Dương."], "ans": "B", "note": "Tuyên ngôn Độc lập ngày 2/9/1945 khai sinh nước Việt Nam Dân chủ Cộng hòa. Tên nước Cộng hòa xã hội chủ nghĩa Việt Nam được quyết định năm 1976."}, {"id": "m73", "lesson": 6, "q": "Một trong những nguyên nhân thắng lợi của Cách mạng tháng Tám năm 1945 ở Việt Nam là", "opts": ["sự giúp đỡ trực tiếp về vũ khí và tài chính của các nước xã hội chủ nghĩa.", "sự lãnh đạo sáng suốt của Đảng Cộng sản Đông Dương, đứng đầu là Hồ Chí Minh.", "phe xã hội chủ nghĩa viện trợ vũ khí, kinh tế cho Việt Nam khởi nghĩa giành chính quyền", "quân đội Nhật Bản ở Đông Dương đã rút hết về nước trước tháng 8-1945."], "ans": "B", "note": "Đảng và Chủ tịch Hồ Chí Minh đã chuẩn bị lực lượng, tập hợp quần chúng và kịp thời phát động Tổng khởi nghĩa khi thời cơ xuất hiện. Đó là nguyên nhân chủ quan quan trọng của thắng lợi."}, {"id": "m74", "lesson": 6, "q": "Trong Tổng khởi nghĩa tháng Tám 1945, việc giành thắng lợi ở 3 đô thị Sài Gòn, Huế, Hà Nội có ý nghĩa gì?", "opts": ["Đánh dấu Cách mạng tháng Tám đã thắng lợi hoàn toàn.", "Đó là các trung tâm kinh tế, chính trị quan trọng nhất cả nước.", "Có ảnh hưởng lớn và quyết định đến các địa phương trong cả nước.", "Tổng khởi nghĩa đã bước đầu giành thắng lợi trong cả nước."], "ans": "C", "note": "Hà Nội, Huế và Sài Gòn là những trung tâm chính trị quan trọng. Thắng lợi ở ba nơi này làm bộ máy chính quyền cũ suy yếu nhanh chóng và thúc đẩy các địa phương khác giành chính quyền."}];
+const TF_DATA = [{"id": "t1", "lesson": 3, "passage": "Đọc đoạn tư liệu sau đây:\n“Sau Chiến tranh lạnh, trật tự thế giới mới đang hình thành theo xu hướng đa cực, nhiều trung tâm với sự vươn lên của các cường quốc như Mĩ, Liên minh châu Âu (EU), Nhật Bản, Liên bang Nga, Trung Quốc, Ấn Độ... Trong bối cảnh đó, các quốc gia đều điều chỉnh chiến lược phát triển, lấy kinh tế làm trọng điểm, tăng cường đối thoại, hợp tác để cùng phát triển. Tuy nhiên, ở nhiều khu vực vẫn diễn ra xung đột quân sự, tranh chấp lãnh thổ và các thách thức an ninh phi truyền thống ngày càng gay gắt.”\n(Tổng hợp từ SGK Lịch sử 12, bộ sách Kết nối tri thức với cuộc sống, tr. 18 – 20)", "stmts": ["Theo tư liệu, sau Chiến tranh lạnh, trật tự thế giới mới đang hình thành theo xu hướng đa cực, nhiều trung tâm.", "Sự vươn lên của nhiều cường quốc và trung tâm kinh tế - tài chính đã làm suy giảm vị thế độc tôn của Mĩ.", "Trong quan hệ quốc tế hiện nay, việc giải quyết tranh chấp chủ quyền bằng biện pháp hòa bình là yêu cầu cấp thiết để bảo vệ môi trường hòa bình, ổn định.", "Xu thế đa cực hiện nay làm cho các quốc gia vừa và nhỏ hoàn toàn mất đi cơ hội hội nhập và phát triển kinh tế."], "ans": "1110", "notes": ["Câu đầu tư liệu nêu trực tiếp xu hướng đa cực, nhiều trung tâm.", "Khi nhiều trung tâm cùng vươn lên, khả năng một mình chi phối quan hệ quốc tế của Mĩ giảm tương đối.", "Tư liệu cho biết tranh chấp lãnh thổ vẫn tồn tại. Giải pháp hòa bình giúp hạn chế leo thang và bảo vệ điều kiện phát triển.", "Từ “hoàn toàn” phủ nhận cơ hội mở rộng thị trường và đa dạng hóa đối tác mà các nước vừa và nhỏ có thể tận dụng."]}, {"id": "t2", "lesson": 3, "passage": "Đọc tư liệu và thực hiện nhiệm vụ\nBiểu hiện của xu thế đa cực trước hết là sự gia tăng sức mạnh, tầm ảnh hưởng và vị thế về kinh tế, chính trị, quân sự, đối ngoại,…của các nước lớn như: Trung Quốc, Nga, Ấn Độ, Nhật Bản, một số nước thuộc Liên minh châu Âu (EU),… Thứ hai là sự suy giảm sức mạnh tương đối của Mỹ trong tương quan so sánh với các cường quốc khác. Thứ ba là vai trò ngày càng gia tăng của các trung tâm, tổ chức kinh tế, tài chính quốc tế, khu vực. Trong xu thế đa cực, Mỹ và Trung Quốc là hai cực có tầm ảnh hưởng lớn, nhưng các nước lớn, các trung tâm kinh tế, chính trị khác cũng đang vươn lên mạnh mẽ để khẳng định vai trò của mình trong quan hệ quốc tế.\n(Sách giáo khoa Lịch sử 12, bộ kết nối tri thức với cuộc sống, tr. 19 – 20)", "stmts": ["(NB). Đoạn tư liệu cung cấp thông tin về biểu hiện của xu thế đa cực trong quan hệ quốc tế hiện nay.", "(TH). Trong xu thế đa cực, Mỹ không còn là cường quốc duy nhất nắm vai trò chi phối quan hệ quốc tế.", "(VD). Một trong những điểm khác biệt của trật tự thế giới theo xu thế đa cực so với trật tự hai cực I-an-ta là sự gia tăng sức mạnh và tầm ảnh hưởng của một số cường quốc mới.", "(VDC). Mỹ và Trung Quốc là hai cực có tầm ảnh hưởng lớn là một biểu hiện cho sự cân bằng sức mạnh giữa hai hệ thống xã hội đối lập trong trật tự thế giới đa cực."], "ans": "1110", "notes": ["Tư liệu liệt kê sự vươn lên của các nước lớn, tương quan sức mạnh của Mĩ và vai trò của các tổ chức kinh tế.", "Mĩ vẫn có ảnh hưởng lớn nhưng phải tính đến sức mạnh ngày càng tăng của các trung tâm khác.", "So với thời kì hai siêu cường chi phối, ngày càng có nhiều nước đủ sức tác động đến các vấn đề quốc tế.", "Ảnh hưởng của Mĩ và Trung Quốc không chứng minh thế cân bằng giữa hai hệ thống xã hội. Tư liệu còn nhấn mạnh vai trò của nhiều trung tâm khác."]}, {"id": "t3", "lesson": 3, "passage": "Đọc tư liệu và thực hiện nhiệm vụ:\n“Cục diện thế giới hiện nay (từ đầu thế kỷ XXI đến nay), vừa chứa đựng một số đặc điểm kế thừa từ các cục diện trước đó, vừa có biểu hiện mới của đặc điểm cũ và cả những đặc điểm mới. Rõ nhất là đặc điểm đa cực, đa trung tâm: hiển nhiên đã từng xuất hiện từ những năm cuối thế kỷ XX, nhưng từ khi Trung Quốc trở thành nền kinh tế thứ hai thế giới (năm 2010), tương quan quyền lực giữa các cực, các trung tâm đã khác hẳn, tạo cơ sở cho quyết định chấm dứt thời kỳ “giấu mình, chờ thời\" (năm 2017) của cường quốc đang trỗi dậy. Cuộc cạnh tranh chiến lược Mỹ - Trung ở khu vực châu Á - Thái Bình Dương trong những năm vừa qua có thể được xem như đặc điểm mới của cục diện thế giới hiện nay, mặc dù đã manh nha từ nhiều năm trước”.\n(Nguyễn Viết Thảo, Bối cảnh hình thành và đặc điểm nổi bật của cục diện thế giới hiện nay, Tạp chí lí luận chính trị Số 541 (3/2023), tr.151)", "stmts": ["Đoạn tư liệu đề cập đến bối cảnh hình thành và đặc điểm nổi bật của cục diện thế giới hiện nay.", "Sau Chiến tranh lạnh, trật tự đa cực nhiều trung tâm dần hình thành với ưu thế tuyệt đối thuộc về Mỹ và Trung Quốc.", "Tương quan lực lượng giữa các cường quốc là một trong những nhân tố tác động đến việc hình thành trật tự thế giới sau Chiến tranh lạnh.", "Từ năm 1991, cuộc cạnh tranh chiến lược giữa các cường quốc trong thời kì Chiến tranh lạnh là chạy đua vũ trang được thay thế bằng cuộc chạy đua về sức mạnh tổng hợp."], "ans": "1011", "notes": ["Tác giả vừa chỉ ra sự kế thừa từ cuối thế kỉ XX, vừa phân tích những thay đổi từ đầu thế kỉ XXI.", "Cụm “ưu thế tuyệt đối” trái với tính chất đa trung tâm. Cạnh tranh Mĩ – Trung chỉ là một đặc điểm của cục diện mới.", "Ví dụ Trung Quốc trở thành nền kinh tế thứ hai thế giới năm 2010 cho thấy sức mạnh kinh tế có thể làm thay đổi tương quan quyền lực.", "Xét về trọng tâm, cạnh tranh sau năm 1991 mở rộng sang kinh tế, công nghệ và nhiều lĩnh vực khác. Cạnh tranh quân sự vẫn tồn tại."]}, {"id": "t4", "lesson": 4, "passage": "Đọc đoạn tư liệu sau đây:\n“Nhu cầu củng cố hòa bình và ổn định trong khu vực để phát triển là mối quan tâm hàng đầu của các quốc gia Đông Nam Á. Chính vì vậy, việc hình thành một tổ chức tập hợp tất cả các nước trong khu vực là một lẽ tự nhiên và cần thiết. Vào những năm 60 của thế kỷ XX, trào lưu hợp tác khu vực đã diễn ra ở nhiều nơi trên thế giới. Trước bối cảnh đó, sự xuất hiện của ASEAN về phương diện nào đó là sự ứng phó với những khó khăn bên trong và thích ứng với những diễn biến bên ngoài”.\n(Trần Xuân Nghiệp, Trương Công Vĩnh Khanh, ASEAN- 55 năm hình thành và phát triển (1967 - 2022), NXB Thông tin và Truyền thông, 2022, tr.13)", "stmts": ["Sự ra đời của ASEAN xuất phát từ nhu cầu hợp tác, liên kết giữa các nước để cùng phát triển.", "ASEAN ra đời trong bối cảnh xu hướng liên kết khu vực đã diễn ra ở nhiều nơi trên thế giới.", "Sự ra đời của ASEAN là một trong những biểu hiện rõ nét của xu thế toàn cầu hóa trên thế giới.", "ASEAN ra đời là sự thích ứng kịp thời trước những khó khăn bên trong và diễn biến bên ngoài."], "ans": "1101", "notes": ["Tư liệu gắn nhu cầu hòa bình, ổn định để phát triển với việc hình thành một tổ chức chung.", "Tác giả nêu rõ trào lưu hợp tác khu vực đã diễn ra ở nhiều nơi trong thập niên 1960.", "Dấu hiệu trực tiếp ở đây là liên kết giữa các nước cùng khu vực. Tư liệu chưa đủ để quy sự ra đời của ASEAN cho xu thế toàn cầu hóa.", "Câu cuối chỉ ra cả hai động lực là ứng phó với khó khăn trong nước và thích ứng với diễn biến bên ngoài."]}, {"id": "t5", "lesson": 4, "passage": "Đọc đoạn tư liệu sau đây:\n1. Thúc đẩy sự tăng trưởng kinh tế, tiến bộ xã hội và phát triển văn hoá trong khu vực thông qua các nỗ lực chung trên tinh thần bình đẳng và hợp tác nhằm tăng cường cơ sở cho một Cộng đồng các quốc gia Đông Nam Á hoà bình và thịnh vượng. 2. Thúc đẩy hoà bình và ổn định khu vực bằng việc tôn trọng công lí và nguyên tắc luật pháp trong quan hệ giữa các quốc gia trong vùng và tuân thủ các nguyên tắc của Hiến chương Liên hợp quốc. 3. Thúc đẩy sự cộng tác tích cực và giúp đỡ lẫn nhau trong các vấn đề cùng quan tâm trong các lĩnh vực kinh tế, xã hội, văn hoá, khoa học - kĩ thuật và hành chính,...”\n(Tuyên bố ASEAN, Hiệp hội các nước Đông Nam Á (ASEAN), NXB Chính trị Quốc gia, 1998, tr. 15-16)", "stmts": ["Mục đích của ASEAN là thúc đẩy tăng trưởng kinh tế, tiến bộ xã hội và phát triển văn hoá.", "Duy trì hòa bình và an ninh thế giới, phát triển quan hệ hợp tác là mục đích chính của ASEAN.", "ASEAN ra đời nhằm thúc đẩy sự cộng tác để cùng giải quyết các vấn đề cùng quan tâm.", "Tổ chức ASEAN chưa hướng tới việc liên kết về chính trị, an ninh do nhiều lí do khác nhau."], "ans": "1010", "notes": ["Mục 1 nêu đủ ba lĩnh vực gồm tăng trưởng kinh tế, tiến bộ xã hội và phát triển văn hóa.", "Mục 2 giới hạn phạm vi ở khu vực Đông Nam Á. Duy trì hòa bình và an ninh trên toàn thế giới là mục đích của Liên hợp quốc.", "Mục 3 nhấn mạnh cộng tác và giúp đỡ lẫn nhau trong những vấn đề các nước cùng quan tâm.", "Mục 2 đã đặt ra mục tiêu hòa bình, ổn định khu vực. Về sau, ASEAN còn xây dựng Cộng đồng Chính trị – An ninh."]}, {"id": "t6", "lesson": 4, "passage": "Đọc đoạn tư liệu sau đây:\n“Ngày 8-8-1967, tại Băng Cốc (Thái Lan), Bộ trưởng Ngoại giao năm nước In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po và Thái Lan đã kí Tuyên bố ASEAN, chính thức thành lập Hiệp hội các quốc gia Đông Nam Á (ASEAN). Trải qua hơn nửa thế kỉ hình thành và phát triển, từ 5 nước thành viên ban đầu, ASEAN đã mở rộng ra toàn khu vực với 10 quốc gia thành viên, từng bước nâng cao vị thế, trở thành một tổ chức khu vực năng động, có uy tín trên trường quốc tế.”\n(Tổng hợp từ SGK Lịch sử 12, bộ sách Kết nối tri thức với cuộc sống, tr. 22 – 25)", "stmts": ["Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập năm 1967 với 5 quốc gia thành viên ban đầu.", "Việc kết nạp đủ 10 nước Đông Nam Á đã tạo cơ sở vững chắc để ASEAN đẩy mạnh hợp tác nội khối và nâng cao vị thế quốc tế.", "Quá trình mở rộng từ ASEAN 5 lên ASEAN 10 diễn ra thuận lợi do các nước Đông Nam Á có sự tương đồng về thể chế chính trị.", "Kinh nghiệm liên kết khu vực của ASEAN cho thấy sự tôn trọng độc lập, chủ quyền và hợp tác bình đẳng là nền tảng để duy trì đoàn kết giữa các quốc gia."], "ans": "1101", "notes": ["Tư liệu ghi ngày 8/8/1967 và liệt kê năm nước kí Tuyên bố Băng Cốc.", "Việc mở rộng lên 10 nước năm 1999 tạo điều kiện phối hợp chính sách, mở rộng thị trường và tăng cường giao lưu trong khu vực.", "Quá trình này kéo dài hơn ba thập kỉ, chịu tác động của Chiến tranh lạnh và vấn đề Cam-pu-chia. Các nước cũng khác nhau về thể chế và trình độ phát triển.", "Tôn trọng chủ quyền và bình đẳng giúp các nước có sự khác biệt xây dựng lòng tin và duy trì hợp tác."]}];
+
+const LESSON_NAMES = {
+  1: 'Bài 1 · Liên hợp quốc',
+  2: 'Bài 2 · Trật tự TG trong CTL',
+  3: 'Bài 3 · Trật tự TG sau CTL',
+  4: 'Bài 4 · Sự ra đời & PT ASEAN',
+  5: 'Bài 5 · Cộng đồng ASEAN',
+  6: 'Bài 6 · Cách mạng tháng Tám 1945'
+};
+
+const ESSAY_DATA = [
+  {
+    id: 'e1',
+    title: 'Câu 1. Phân tích bối cảnh lịch sử và thời cơ của Cách mạng tháng Tám năm 1945 ở Việt Nam.',
+    tag: 'Bài 6 · Bối cảnh & Thời cơ',
+    tip: 'Tách rõ 2 vế: Khách quan (thế giới — Nhật đầu hàng Đồng minh, quân Nhật rệu rã, chính phủ Trần Trọng Kim hoang mang) và Chủ quan (Đảng chuẩn bị đầy đủ, quần chúng sẵn sàng, lực lượng trung gian ngả hẳn về phía cách mạng) → chốt câu kết luận "Thời cơ cách mạng đã chín muồi".',
+    checklist: [
+      'Thế giới (8/1945): Nhật hoàng tuyên bố đầu hàng Đồng minh không điều kiện; Chiến tranh thế giới thứ hai kết thúc.',
+      'Ở Đông Dương: Quân Nhật rệu rã; Chính phủ Trần Trọng Kim hoang mang → tạo thời cơ khách quan thuận lợi cho Tổng khởi nghĩa.',
+      'Trong nước: Đảng đã có sự chuẩn bị đầy đủ về chủ trương, đường lối, phương pháp; quần chúng nhân dân đã sẵn sàng hành động.',
+      'Lực lượng trung gian đã ngả hẳn về phía cách mạng.',
+      'Kết luận: Thời cơ cách mạng đã chín muồi, Đảng kịp thời phát động Tổng khởi nghĩa giành chính quyền.'
+    ]
+  },
+  {
+    id: 'e2',
+    title: 'Câu 2. Trình bày nguyên nhân thắng lợi của Cách mạng tháng Tám năm 1945. Theo em, nguyên nhân nào có ý nghĩa quyết định nhất?',
+    tag: 'Bài 6 · Nguyên nhân thắng lợi',
+    tip: 'Luôn trình bày Nguyên nhân chủ quan trước (gồm 3 trụ cột: lãnh đạo của Đảng & Hồ Chí Minh; truyền thống yêu nước & Mặt trận Việt Minh; chuẩn bị 15 năm và phối hợp lực lượng), rồi mới nêu Nguyên nhân khách quan (Đồng minh & Hồng quân Liên Xô). Nguyên nhân quyết định nhất là sự lãnh đạo đúng đắn, sáng tạo của Đảng và Chủ tịch Hồ Chí Minh.',
+    checklist: [
+      'Chủ quan 1 — Đường lối lãnh đạo đúng đắn, sáng tạo của Đảng Cộng sản Đông Dương và Hồ Chí Minh (vận dụng sáng tạo chủ nghĩa Mác – Lênin; linh hoạt chớp thời cơ).',
+      'Chủ quan 2 — Truyền thống yêu nước, đoàn kết của dân tộc dưới ngọn cờ giải phóng dân tộc của Đảng và Mặt trận Việt Minh.',
+      'Chủ quan 3 — Quá trình chuẩn bị lâu dài, chu đáo suốt 15 năm (xây dựng lực lượng chính trị, vũ trang, căn cứ địa; tập dượt quần chúng).',
+      'Chủ quan 4 — Phối hợp sáng tạo giữa các lực lượng và hình thức đấu tranh trong quá trình khởi nghĩa.',
+      'Khách quan — Thắng lợi của lực lượng Đồng minh và Hồng quân Liên Xô chống phát xít, đặc biệt là chiến thắng quân phiệt Nhật Bản.',
+      'Nhận định cốt lõi: Nguyên nhân chủ quan — đứng đầu là sự lãnh đạo đúng đắn, sáng tạo của Đảng — giữ vai trò quyết định nhất.'
+    ]
+  },
+  {
+    id: 'e3',
+    title: 'Câu 3. Phân tích ý nghĩa lịch sử của Cách mạng tháng Tám năm 1945 đối với dân tộc Việt Nam và đối với thế giới.',
+    tag: 'Bài 6 · Ý nghĩa lịch sử',
+    tip: 'Với Việt Nam nhớ bộ 3 con số "hơn 80 năm Pháp – gần 5 năm Nhật – hơn 1000 năm quân chủ" và bước ngoặt "kỉ nguyên độc lập, tự do". Với thế giới nhớ 3 động từ: Góp phần (chiến thắng phát xít) – Làm tan rã (hệ thống thuộc địa) – Cổ vũ (phong trào giải phóng dân tộc).',
+    checklist: [
+      'Đối với dân tộc (1): Lật đổ ách cai trị của thực dân Pháp hơn 80 năm, quân phiệt Nhật gần 5 năm; chấm dứt thời kì quân chủ hơn 1000 năm.',
+      'Đối với dân tộc (2): Mở ra kỉ nguyên mới — kỉ nguyên độc lập, tự do; thành lập nước Việt Nam Dân chủ Cộng hòa.',
+      'Đối với dân tộc (3): Đảng Cộng sản Đông Dương trở thành đảng cầm quyền; nhân dân trở thành người làm chủ đất nước.',
+      'Đối với dân tộc (4): Chứng tỏ năng lực lãnh đạo của Đảng Cộng sản, chuẩn bị điều kiện cho những thắng lợi tiếp theo.',
+      'Đối với thế giới (1): Góp phần vào chiến thắng chủ nghĩa phát xít trong Chiến tranh thế giới thứ hai.',
+      'Đối với thế giới (2): Góp phần làm tan rã hệ thống thuộc địa của chủ nghĩa thực dân.',
+      'Đối với thế giới (3): Cổ vũ tinh thần đấu tranh của nhân dân các dân tộc thuộc địa và phụ thuộc trên thế giới.'
+    ]
+  },
+  {
+    id: 'e4',
+    title: 'Câu 4. Nêu 3 bài học kinh nghiệm của Cách mạng tháng Tám năm 1945 và liên hệ ý nghĩa của bài học "nắm bắt thời cơ" trong bối cảnh hiện nay.',
+    tag: 'Bài 6 · Bài học kinh nghiệm',
+    tip: 'Trình bày chuẩn 3 bài học: (1) Sự lãnh đạo của Đảng, (2) Khối đại đoàn kết dân tộc, (3) Nắm bắt thời cơ. Phần liên hệ chỉ cần 2–3 câu gọn: xác định đúng thời cơ hội nhập/chuyển đổi số, chủ động chuẩn bị nội lực để hành động kịp thời.',
+    checklist: [
+      'Bài học 1 (Sự lãnh đạo của Đảng): Đường lối đúng đắn trên cơ sở vận dụng sáng tạo chủ nghĩa Mác – Lênin vào thực tiễn Việt Nam; chủ động, linh hoạt, sáng tạo.',
+      'Bài học 2 (Đại đoàn kết dân tộc): Hình thức phong phú, sáng tạo để tập hợp, tổ chức quần chúng; đẩy mạnh phong trào thi đua khơi dậy tinh thần yêu nước.',
+      'Bài học 3 (Nắm bắt thời cơ): Xác định đúng thời cơ, chủ động và mau lẹ chớp thời cơ hành động để đưa cách mạng đến thành công.',
+      'Liên hệ hiện nay: Trong xây dựng và bảo vệ Tổ quốc, hội nhập quốc tế (như Cộng đồng ASEAN), cần chuẩn bị vững nội lực và kịp thời nắm bắt thời cơ phát triển.'
+    ]
+  }
+];
+
+const TIMELINE_CMT8 = [
+  { date: '14/8/1945', title: 'Phát động khởi nghĩa ở nhiều địa phương', loc: 'Nhiều tỉnh, xã trên cả nước', detail: 'Tại nhiều nơi, các cấp bộ Đảng đã chủ động phát động nhân dân nổi dậy khởi nghĩa giành chính quyền ngay khi có tin Nhật sắp đầu hàng.' },
+  { date: '16/8/1945', title: 'Giải phóng thị xã Thái Nguyên', loc: 'Thái Nguyên', detail: 'Đơn vị Giải phóng quân do Võ Nguyên Giáp chỉ huy từ Tân Trào tiến về giải phóng thị xã Thái Nguyên, mở đầu cho làn sóng tiến công vào các thị xã, tỉnh lị.' },
+  { date: '18/8/1945', title: '4 tỉnh giành chính quyền ở tỉnh lị sớm nhất', loc: 'Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam', detail: 'Hai tỉnh Bắc Bộ (Bắc Giang, Hải Dương) và hai tỉnh Trung Bộ (Hà Tĩnh, Quảng Nam) giành chính quyền ở tỉnh lị sớm nhất cả nước. (Rất hay ra thi trắc nghiệm!)' },
+  { date: '19/8/1945', title: 'Khởi nghĩa thắng lợi ở Hà Nội', loc: 'Hà Nội', detail: 'Cuộc mít tinh tại Nhà hát Lớn biến thành biểu tình vũ trang đánh chiếm Phủ Khâm sai, Tòa Thị chính... Thắng lợi ở Hà Nội có sức cổ vũ to lớn trên toàn quốc.' },
+  { date: '23/8/1945', title: 'Nhân dân Huế giành chính quyền', loc: 'Huế (kinh đô triều Nguyễn)', detail: 'Hàng chục vạn nhân dân nội ngoại thành Huế biểu tình chiếm các công sở, giáng đòn quyết định vào trung tâm đầu não của chế độ phong kiến.' },
+  { date: '25/8/1945', title: 'Khởi nghĩa giành thắng lợi tại Sài Gòn', loc: 'Sài Gòn', detail: 'Hơn 1 triệu quần chúng biểu tình giành chính quyền ở trung tâm kinh tế – chính trị lớn nhất Nam Bộ. Thắng lợi ở 3 đô thị lớn (Hà Nội, Huế, Sài Gòn) thúc đẩy cả nước hoàn thành Tổng khởi nghĩa.' },
+  { date: '28/8/1945', title: '2 địa phương cuối cùng được giải phóng', loc: 'Hà Tiên và Đồng Nai Thượng', detail: 'Hà Tiên và Đồng Nai Thượng là hai địa danh cuối cùng trên cả nước giành được chính quyền, hoàn thành Tổng khởi nghĩa trên phạm vi toàn quốc.' },
+  { date: '30/8/1945', title: 'Vua Bảo Đại tuyên bố thoái vị', loc: 'Ngọ Môn, Huế', detail: 'Vua Bảo Đại đọc Chiếu thoái vị, trao ấn kiếm cho đại diện Chính phủ lâm thời. Chế độ phong kiến Việt Nam (tồn tại hơn 1000 năm) sụp đổ hoàn toàn.' },
+  { date: '2/9/1945', title: 'Tuyên ngôn Độc lập — Khai sinh nước VNDCCH', loc: 'Quảng trường Ba Đình, Hà Nội', detail: 'Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập, trịnh trọng tuyên bố thành lập nước Việt Nam Dân chủ Cộng hòa, mở ra kỉ nguyên độc lập, tự do.' }
+];
+
+const TIMELINE_WORLD = [
+  { date: '2/1945', cat: 'world', title: 'Hội nghị I-an-ta (Liên Xô)', detail: 'Ba cường quốc Liên Xô, Mĩ, Anh thỏa thuận tiêu diệt chủ nghĩa phát xít, thành lập tổ chức Liên hợp quốc và phân chia phạm vi ảnh hưởng — hình thành khuôn khổ Trật tự hai cực I-an-ta.' },
+  { date: '25–26/6/1945', cat: 'world', title: 'Thông qua & kí Hiến chương Liên hợp quốc', detail: 'Tại Hội nghị Xan Phran-xi-xcô (Mĩ), đại biểu 50 nước thông qua (25/6) và kí kết (26/6) Hiến chương Liên hợp quốc.' },
+  { date: '2/9/1945', cat: 'vn', title: 'Nước Việt Nam Dân chủ Cộng hòa ra đời', detail: 'Cách mạng tháng Tám thắng lợi hoàn toàn, chấm dứt hơn 80 năm Pháp thuộc, gần 5 năm Nhật chiếm đóng và hơn 1000 năm chế độ quân chủ.' },
+  { date: '24/10/1945', cat: 'world', title: 'Hiến chương Liên hợp quốc có hiệu lực', detail: 'Ngày 24/10 hàng năm trở thành Ngày Liên hợp quốc, đánh dấu sự ra đời chính thức của tổ chức đa phương lớn nhất hành tinh.' },
+  { date: '1947', cat: 'world', title: 'Học thuyết Tru-man — Mở đầu Chiến tranh lạnh', detail: 'Mĩ phát động Chiến tranh lạnh chống Liên Xô và các nước xã hội chủ nghĩa, kéo theo sự đối đầu Đông – Tây suốt hơn 4 thập kỉ.' },
+  { date: '8/8/1967', cat: 'asean', title: 'Thành lập ASEAN tại Băng Cốc (Thái Lan)', detail: '5 nước sáng lập (In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po, Thái Lan) kí Tuyên bố Băng Cốc — nơi khởi nguồn ý tưởng Cộng đồng ASEAN.' },
+  { date: '2/1976', cat: 'asean', title: 'Hiệp ước Ba-li (TAC)', detail: 'Xác định các nguyên tắc cơ bản trong quan hệ giữa các nước Đông Nam Á, đánh dấu bước ngoặt khởi sắc của ASEAN.' },
+  { date: '1989 – 1991', cat: 'world', title: 'Chiến tranh lạnh chấm dứt, Trật tự hai cực sụp đổ', detail: 'Hội nghị Man-ta (12/1989) tuyên bố chấm dứt Chiến tranh lạnh; Liên Xô tan rã (1991) làm sụp đổ Trật tự hai cực I-an-ta, mở ra xu thế đa cực.' },
+  { date: '28/7/1995', cat: 'vn', title: 'Việt Nam gia nhập ASEAN (thành viên thứ 7)', detail: 'Đẩy nhanh quá trình liên kết toàn khu vực Đông Nam Á; trước đó Bru-nây là thành viên thứ 6 (1984).' },
+  { date: '1997', cat: 'asean', title: 'Tầm nhìn ASEAN 2020', detail: 'Thông qua tại Hội nghị cấp cao ASEAN không chính thức ở Ma-lai-xi-a — văn kiện đầu tiên chính thức khẳng định ý tưởng xây dựng Cộng đồng ASEAN.' },
+  { date: '1999', cat: 'asean', title: 'Cam-pu-chia gia nhập — Hoàn tất ASEAN-10', detail: 'Sau khi Lào và Mi-an-ma gia nhập (1997), Cam-pu-chia trở thành thành viên thứ 10 (1999), đưa ASEAN trở thành tổ chức toàn khu vực.' },
+  { date: '2007', cat: 'asean', title: 'Thông qua Hiến chương ASEAN', detail: 'Tạo cơ sở pháp lí và khuôn khổ thể chế vững chắc cho tiến trình hình thành Cộng đồng ASEAN.' },
+  { date: '22/11 & 31/12/2015', cat: 'asean', title: 'Thành lập Cộng đồng ASEAN', detail: 'Kí Tuyên bố Cua-la Lăm-pơ (22/11/2015); Cộng đồng ASEAN chính thức hình thành ngày 31/12/2015 với 3 trụ cột: APSC, AEC, ASCC.' }
+];
+
+const FLASHCARDS = [
+  { id: 'f1', cat: 'cmt8', date: '14/8/1945', event: 'Cấp bộ Đảng nhiều nơi phát động nhân dân khởi nghĩa', hint: 'Mở màn Tổng khởi nghĩa tháng Tám' },
+  { id: 'f2', cat: 'cmt8', date: '16/8/1945', event: 'Giải phóng thị xã Thái Nguyên', hint: 'Đơn vị Giải phóng quân từ Tân Trào tiến về' },
+  { id: 'f3', cat: 'cmt8', date: '18/8/1945', event: 'Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam giành chính quyền sớm nhất', hint: '2 tỉnh Bắc Bộ + 2 tỉnh Trung Bộ' },
+  { id: 'f4', cat: 'cmt8', date: '19/8/1945', event: 'Khởi nghĩa thắng lợi ở Hà Nội', hint: 'Cổ vũ mạnh mẽ phong trào cả nước' },
+  { id: 'f5', cat: 'cmt8', date: '23/8/1945', event: 'Nhân dân Huế giành được chính quyền', hint: 'Đánh thẳng vào kinh đô triều Nguyễn' },
+  { id: 'f6', cat: 'cmt8', date: '25/8/1945', event: 'Khởi nghĩa giành thắng lợi tại Sài Gòn', hint: 'Trung tâm lớn nhất Nam Bộ' },
+  { id: 'f7', cat: 'cmt8', date: '28/8/1945', event: 'Hà Tiên và Đồng Nai Thượng giải phóng sau cùng', hint: 'Hoàn thành Tổng khởi nghĩa toàn quốc' },
+  { id: 'f8', cat: 'cmt8', date: '30/8/1945', event: 'Vua Bảo Đại tuyên bố thoái vị', hint: 'Chấm dứt chế độ quân chủ hơn 1000 năm' },
+  { id: 'f9', cat: 'cmt8', date: '2/9/1945', event: 'Hồ Chí Minh đọc Tuyên ngôn Độc lập', hint: 'Khai sinh nước Việt Nam Dân chủ Cộng hòa' },
+  { id: 'f10', cat: 'world', date: '2/1945', event: 'Hội nghị I-an-ta (Liên Xô)', hint: 'Thống nhất thành lập LHQ & lập Trật tự hai cực' },
+  { id: 'f11', cat: 'world', date: '25–26/6/1945', event: 'Hội nghị Xan Phran-xi-xcô thông qua & kí Hiến chương LHQ', hint: 'Đại biểu 50 nước tham dự' },
+  { id: 'f12', cat: 'world', date: '24/10/1945', event: 'Hiến chương Liên hợp quốc chính thức có hiệu lực', hint: 'Ngày Liên hợp quốc' },
+  { id: 'f13', cat: 'world', date: '1989 – 1991', event: 'Chiến tranh lạnh chấm dứt, Trật tự hai cực I-an-ta sụp đổ', hint: 'Mở ra xu thế đa cực' },
+  { id: 'f14', cat: 'asean', date: '8/8/1967', event: 'Thành lập ASEAN tại Băng Cốc (Thái Lan)', hint: '5 nước sáng lập · khởi nguồn ý tưởng Cộng đồng ASEAN' },
+  { id: 'f15', cat: 'asean', date: '1976', event: 'Kí Hiệp ước Ba-li (Hiệp ước Thân thiện và Hợp tác)', hint: 'Bước ngoặt khởi sắc của ASEAN' },
+  { id: 'f16', cat: 'asean', date: '1997', event: 'Thông qua Tầm nhìn ASEAN 2020 tại Ma-lai-xi-a', hint: 'Chính thức khẳng định ý tưởng Cộng đồng ASEAN' },
+  { id: 'f17', cat: 'asean', date: '1999', event: 'Cam-pu-chia gia nhập ASEAN (thành viên thứ 10)', hint: 'Hoàn tất ASEAN-10 toàn khu vực' },
+  { id: 'f18', cat: 'asean', date: '2015', event: 'Tuyên bố Cua-la Lăm-pơ thành lập Cộng đồng ASEAN', hint: 'Kí 22/11/2015, chính thức 31/12/2015' }
+];
+
+const STORAGE_KEY = 'ls12_ck1_pro_v1';
+
+const state = {
+  activeTab: 'mcq',
+  mode: 'practice', // 'practice' | 'exam'
+  examSubmitted: false,
+  examSecondsLeft: 45 * 60,
+  mcqOrder: MCQ_DATA.map((_, i) => i),
+  optOrders: {}, // { mcqId: [0,1,2,3] }
+  mcqAnswers: {}, // { mcqId: 'A'|'B'|'C'|'D' (original letter) }
+  tfAnswers: {},  // { tfId: { 0:'1', ... } }
+  bookmarks: {},  // { id: true }
+  filterLesson: 'all',
+  filterStatus: 'all',
+  searchText: '',
+  essayDrafts: {},
+  essayOpen: {},
+  essayChecks: {},
+  density: 'normal',
+  fontScale: 0, // -1, 0, 1
+  dark: false,
+  recallMode: false,
+  tlMode: 'cmt8', // 'cmt8' | 'world'
+  tlCat: 'all',
+  tlSelected: 0,
+  flashSubMode: 'cards', // 'cards' | 'match'
+  flashCat: 'all',
+  flashIdx: 0,
+  flashFlipped: false,
+  flashKnown: {},
+  // Matching game state
+  matchPairs: [],
+  matchRightOrder: [],
+  matchPickedLeft: null,
+  matchMatchedIds: {},
+  matchMistakes: 0,
+  matchCombo: 0,
+  matchSeconds: 0,
+  matchDone: false
+};
+
+let examInterval = null;
+let matchInterval = null;
+let toastTimer = null;
+
+function saveState() {
+  try {
+    const toSave = {
+      mcqAnswers: state.mcqAnswers,
+      tfAnswers: state.tfAnswers,
+      bookmarks: state.bookmarks,
+      essayDrafts: state.essayDrafts,
+      essayChecks: state.essayChecks,
+      flashKnown: state.flashKnown,
+      density: state.density,
+      fontScale: state.fontScale,
+      dark: state.dark
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+  } catch (e) {}
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (saved.mcqAnswers) state.mcqAnswers = saved.mcqAnswers;
+    if (saved.tfAnswers) state.tfAnswers = saved.tfAnswers;
+    if (saved.bookmarks) state.bookmarks = saved.bookmarks;
+    if (saved.essayDrafts) state.essayDrafts = saved.essayDrafts;
+    if (saved.essayChecks) state.essayChecks = saved.essayChecks;
+    if (saved.flashKnown) state.flashKnown = saved.flashKnown;
+    if (saved.density) state.density = saved.density;
+    if (typeof saved.fontScale === 'number') state.fontScale = saved.fontScale;
+    if (typeof saved.dark === 'boolean') state.dark = saved.dark;
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function openModal(title, bodyHtml, buttons) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = bodyHtml;
+  const actions = document.getElementById('modalActions');
+  actions.innerHTML = '';
+  buttons.forEach(b => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tool-btn' + (b.primary ? ' primary' : '');
+    btn.textContent = b.label;
+    btn.addEventListener('click', () => {
+      closeModal();
+      if (b.onClick) b.onClick();
+    });
+    actions.appendChild(btn);
+  });
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+}
+
+function applyAppearance() {
+  document.body.className = 'density-' + state.density;
+  document.documentElement.classList.toggle('dark', state.dark);
+  const scaleMap = { '-1': 0.92, '0': 1, '1': 1.1 };
+  document.documentElement.style.setProperty('--font-scale', scaleMap[String(state.fontScale)] || 1);
+  document.getElementById('btnTheme').textContent = state.dark ? '☀️ Sáng' : '🌙 Tối';
+  document.querySelectorAll('[data-density]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.density === state.density);
+  });
+}
+
+function formatClock(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function stopExamTimer() {
+  if (examInterval) { clearInterval(examInterval); examInterval = null; }
+}
+
+function startExamMode() {
+  state.mode = 'exam';
+  state.examSubmitted = false;
+  state.examSecondsLeft = 45 * 60;
+  document.getElementById('btnModePractice').classList.remove('active');
+  document.getElementById('btnModeExam').classList.add('active');
+  document.getElementById('examTimerBox').style.display = 'inline-flex';
+  document.getElementById('btnSubmitExam').style.display = 'inline-flex';
+  document.getElementById('examClock').textContent = formatClock(state.examSecondsLeft);
+  stopExamTimer();
+  examInterval = setInterval(() => {
+    if (state.examSecondsLeft > 0) {
+      state.examSecondsLeft--;
+      document.getElementById('examClock').textContent = formatClock(state.examSecondsLeft);
+    } else {
+      submitExam(true);
+    }
+  }, 1000);
+  showToast('Đã bật chế độ Thi thử (45 phút). Làm xong nhấn Nộp bài!');
+  renderAll();
+}
+
+function startPracticeMode() {
+  stopExamTimer();
+  state.mode = 'practice';
+  state.examSubmitted = false;
+  document.getElementById('btnModePractice').classList.add('active');
+  document.getElementById('btnModeExam').classList.remove('active');
+  document.getElementById('examTimerBox').style.display = 'none';
+  document.getElementById('btnSubmitExam').style.display = 'none';
+  showToast('Đã chuyển về chế độ Luyện tập (chấm ngay & xem giải thích).');
+  renderAll();
+}
+
+function computeStats() {
+  let totalItems = MCQ_DATA.length + TF_DATA.length * 4;
+  let answered = 0, correct = 0, wrong = 0;
+  let mcqRight = 0, tfScore = 0;
+
+  MCQ_DATA.forEach(q => {
+    const a = state.mcqAnswers[q.id];
+    if (a) {
+      answered++;
+      if (a === q.ans) { correct++; mcqRight++; }
+      else wrong++;
+    }
+  });
+
+  TF_DATA.forEach(q => {
+    const ansObj = state.tfAnswers[q.id] || {};
+    let qRight = 0;
+    for (let i = 0; i < 4; i++) {
+      if (ansObj[i] !== undefined) {
+        answered++;
+        if (ansObj[i] === q.ans[i]) { correct++; qRight++; }
+        else wrong++;
+      }
+    }
+    const ptsMap = [0, 0.1, 0.25, 0.5, 1.0];
+    tfScore += ptsMap[qRight] || 0;
+  });
+
+  return { totalItems, answered, correct, wrong, mcqRight, tfScore };
+}
+
+function submitExam(auto = false) {
+  stopExamTimer();
+  state.examSubmitted = true;
+  const st = computeStats();
+  const rawMax = MCQ_DATA.length * 0.25 + TF_DATA.length * 1.0;
+  const rawEarned = st.mcqRight * 0.25 + st.tfScore;
+  const score10 = rawMax > 0 ? ((rawEarned / rawMax) * 10).toFixed(2) : '0.00';
+  const elapsed = 45 * 60 - state.examSecondsLeft;
+
+  document.getElementById('btnSubmitExam').style.display = 'none';
+  renderAll();
+
+  openModal(
+    auto ? 'Hết giờ làm bài Thi thử!' : 'Kết quả Thi thử Lịch Sử 12 CK1',
+    `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+      <div class="stat-box"><div class="stat-val" style="color:var(--accent);font-size:1.35rem;">${score10} / 10</div><div class="stat-lbl">Điểm quy đổi</div></div>
+      <div class="stat-box"><div class="stat-val green">${st.correct} / ${st.totalItems}</div><div class="stat-lbl">Tổng ý đúng</div></div>
+      <div class="stat-box"><div class="stat-val">${st.mcqRight} / ${MCQ_DATA.length}</div><div class="stat-lbl">Trắc nghiệm đúng</div></div>
+      <div class="stat-box"><div class="stat-val">${st.tfScore.toFixed(2)} / ${TF_DATA.length}.00</div><div class="stat-lbl">Điểm Đúng – Sai</div></div>
+    </div>
+    <p style="margin:0;">Thời gian làm bài: <strong>${formatClock(elapsed)}</strong>. Toàn bộ đáp án đúng và giải thích chi tiết đã được mở để bạn đối chiếu.</p>`,
+    [
+      { label: 'Xem chi tiết bài làm', primary: true },
+      { label: 'Về chế độ Luyện tập', onClick: () => startPracticeMode() }
+    ]
+  );
+}
+
+function shuffleQuestions() {
+  const arr = [...state.mcqOrder];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  state.mcqOrder = arr;
+  MCQ_DATA.forEach(q => {
+    const o = [0, 1, 2, 3];
+    for (let i = o.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [o[i], o[j]] = [o[j], o[i]];
+    }
+    state.optOrders[q.id] = o;
+  });
+  showToast('Đã trộn thứ tự câu hỏi và 4 phương án A, B, C, D!');
+  renderAll();
+}
+
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function getFilteredMcq() {
+  const qStr = state.searchText.trim().toLowerCase();
+  return state.mcqOrder.map(i => MCQ_DATA[i]).filter(q => {
+    if (state.filterLesson !== 'all' && String(q.lesson) !== String(state.filterLesson)) return false;
+    const ans = state.mcqAnswers[q.id];
+    if (state.filterStatus === 'unanswered' && ans) return false;
+    if (state.filterStatus === 'wrong' && (!ans || ans === q.ans)) return false;
+    if (state.filterStatus === 'bookmarked' && !state.bookmarks[q.id]) return false;
+    if (qStr && !q.q.toLowerCase().includes(qStr) && !q.opts.some(o => o.toLowerCase().includes(qStr))) return false;
+    return true;
+  });
+}
+
+function showFeedback() {
+  return state.mode === 'practice' || state.examSubmitted;
+}
+
+function renderMcqTab() {
+  const list = getFilteredMcq();
+  const countsByLesson = {};
+  MCQ_DATA.forEach(q => { countsByLesson[q.lesson] = (countsByLesson[q.lesson] || 0) + 1; });
+
+  let lessonPills = `<button type="button" class="pill ${state.filterLesson==='all'?'active':''}" data-lesson="all">Tất cả (${MCQ_DATA.length})</button>`;
+  for (let l = 1; l <= 6; l++) {
+    lessonPills += `<button type="button" class="pill ${String(state.filterLesson)===String(l)?'active':''}" data-lesson="${l}">Bài ${l} (${countsByLesson[l]||0})</button>`;
+  }
+
+  const statuses = [
+    ['all', 'Mọi trạng thái'],
+    ['unanswered', 'Chưa làm'],
+    ['wrong', 'Làm sai'],
+    ['bookmarked', 'Đã đánh dấu']
+  ];
+  const statusPills = statuses.map(([k, lbl]) =>
+    `<button type="button" class="pill ${state.filterStatus===k?'active':''}" data-status="${k}">${lbl}</button>`
+  ).join('');
+
+  let html = `
+    <div class="card filter-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Phần I · Trắc nghiệm nhiều lựa chọn</h2>
+          <p class="section-desc">Bộ 74 câu tinh gọn từ 6 bài trọng tâm CK1 (đã lọc 5 câu trùng ở Bài 5 &amp; Bài 6, gộp đầy đủ giải thích).</p>
+        </div>
+      </div>
+      <div class="filter-row"><span class="filter-label">Chuyên đề:</span>${lessonPills}</div>
+      <div class="filter-row"><span class="filter-label">Trạng thái:</span>${statusPills}</div>
+      <input type="text" class="search-input" id="mcqSearchInput" placeholder="Tìm nhanh câu hỏi theo từ khóa (vd: I-an-ta, ASEAN, 18/8, Bảo Đại)..." value="${escHtml(state.searchText)}">
+    </div>
+  `;
+
+  if (list.length === 0) {
+    html += `<div class="card empty-state">Không có câu hỏi nào khớp bộ lọc hiện tại. Bạn thử chuyển về <strong>Tất cả</strong> nhé!</div>`;
+  } else {
+    const letters = ['A', 'B', 'C', 'D'];
+    list.forEach((q, idx) => {
+      const userAns = state.mcqAnswers[q.id];
+      const reveal = showFeedback() && !!userAns;
+      const isRight = userAns === q.ans;
+      const ord = state.optOrders[q.id] || [0, 1, 2, 3];
+      const bm = !!state.bookmarks[q.id];
+
+      const optsHtml = ord.map((origIdx, dispIdx) => {
+        const origLetter = letters[origIdx];
+        const dispLetter = letters[dispIdx];
+        let cls = 'opt-btn';
+        if (reveal) {
+          if (origLetter === q.ans) cls += ' correct';
+          else if (origLetter === userAns) cls += ' wrong';
+        } else if (origLetter === userAns) {
+          cls += ' selected';
+        }
+        return `<button type="button" class="${cls}" data-mcq-id="${q.id}" data-orig="${origLetter}">
+          <span class="opt-letter">${dispLetter}</span>
+          <span>${escHtml(q.opts[origIdx])}</span>
+        </button>`;
+      }).join('');
+
+      let statusBadge = '';
+      if (reveal) {
+        statusBadge = isRight ? `<span class="badge ok">✓ Chính xác</span>` : `<span class="badge err">✕ Cần xem lại</span>`;
+      }
+
+      const explainHtml = reveal ? `
+        <div class="explain-box ${isRight ? '' : 'is-wrong'}">
+          <div class="explain-title">${isRight ? '✓ Chính xác!' : '✕ Chưa chính xác — Đáp án đúng là phương án tương ứng: ' + escHtml(q.opts[letters.indexOf(q.ans)])}</div>
+          <div>${escHtml(q.note)}</div>
+        </div>` : '';
+
+      html += `
+        <article class="q-card" id="card-${q.id}">
+          <div class="q-meta">
+            <div class="q-badges">
+              <span class="badge num">Câu ${idx + 1}</span>
+              <span class="badge lesson">${escHtml(LESSON_NAMES[q.lesson])}</span>
+              ${statusBadge}
+            </div>
+            <button type="button" class="bookmark-btn ${bm ? 'saved' : ''}" data-bm="${q.id}">${bm ? '★ Đã đánh dấu' : '☆ Đánh dấu'}</button>
+          </div>
+          <p class="q-prompt">${escHtml(q.q)}</p>
+          <div class="opts-list">${optsHtml}</div>
+          ${explainHtml}
+        </article>`;
+    });
+  }
+
+  return html;
+}
+
+function renderTfTab() {
+  const letters = ['a', 'b', 'c', 'd'];
+  let html = `
+    <div class="card">
+      <h2 class="section-title">Phần II · Câu trắc nghiệm Đúng – Sai (6 câu · 24 ý)</h2>
+      <p class="section-desc">Đọc kĩ đoạn tư liệu lịch sử và chọn Đúng / Sai cho từng ý a), b), c), d). Thang điểm GDPT 2018: 1 ý đúng = 0,1đ · 2 ý = 0,25đ · 3 ý = 0,5đ · 4 ý = 1,0đ.</p>
+    </div>
+  `;
+
+  TF_DATA.forEach((q, idx) => {
+    const ansObj = state.tfAnswers[q.id] || {};
+    const bm = !!state.bookmarks[q.id];
+    const reveal = showFeedback();
+
+    const stmtsHtml = q.stmts.map((stText, sIdx) => {
+      const picked = ansObj[sIdx]; // '1' | '0' | undefined
+      const truth = q.ans[sIdx];   // '1' | '0'
+      const answered = picked !== undefined;
+      const isRight = picked === truth;
+
+      let dCls = 'tf-btn', sCls = 'tf-btn';
+      if (reveal && answered) {
+        if (truth === '1') dCls += ' correct';
+        else if (picked === '1') dCls += ' wrong';
+        if (truth === '0') sCls += ' correct';
+        else if (picked === '0') sCls += ' wrong';
+      } else if (answered) {
+        if (picked === '1') dCls += ' selected';
+        if (picked === '0') sCls += ' selected';
+      }
+
+      const noteHtml = (reveal && answered) ? `
+        <div class="tf-note ${isRight ? '' : 'is-wrong'}">
+          <strong>${isRight ? '✓ Đúng' : '✕ Sai'} (Đáp án: ${truth === '1' ? 'Đúng' : 'Sai'}):</strong> ${escHtml(q.notes[sIdx] || '')}
+        </div>` : '';
+
+      return `
+        <div class="tf-stmt">
+          <div class="tf-stmt-top">
+            <div class="tf-stmt-text"><strong>${letters[sIdx]})</strong> ${escHtml(stText)}</div>
+            <div class="tf-btns">
+              <button type="button" class="${dCls}" data-tf-id="${q.id}" data-sidx="${sIdx}" data-val="1">Đúng</button>
+              <button type="button" class="${sCls}" data-tf-id="${q.id}" data-sidx="${sIdx}" data-val="0">Sai</button>
+            </div>
+          </div>
+          ${noteHtml}
+        </div>`;
+    }).join('');
+
+    html += `
+      <article class="q-card" id="card-${q.id}">
+        <div class="q-meta">
+          <div class="q-badges">
+            <span class="badge num">Câu ${idx + 1}</span>
+            <span class="badge lesson">${escHtml(LESSON_NAMES[q.lesson])}</span>
+          </div>
+          <button type="button" class="bookmark-btn ${bm ? 'saved' : ''}" data-bm="${q.id}">${bm ? '★ Đã đánh dấu' : '☆ Đánh dấu'}</button>
+        </div>
+        <div class="passage-box">${escHtml(q.passage)}</div>
+        ${stmtsHtml}
+      </article>`;
+  });
+
+  return html;
+}
+
+function renderEssayTab() {
+  let html = `
+    <div class="card">
+      <h2 class="section-title">Phần III · Luyện viết Tự luận &amp; Checklist ý (Bài 6)</h2>
+      <p class="section-desc">Tập gõ dàn ý nháp trước khi mở đáp án chuẩn, sau đó tự đánh dấu những ý bạn đã nhớ để đo mức độ thuộc bài.</p>
+    </div>
+  `;
+
+  ESSAY_DATA.forEach(e => {
+    const draft = state.essayDrafts[e.id] || '';
+    const isOpen = !!state.essayOpen[e.id];
+    const checks = state.essayChecks[e.id] || [];
+    const doneCount = checks.filter(Boolean).length;
+
+    const checklistHtml = isOpen ? `
+      <div class="checklist-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:0.9rem;">Đáp án chuẩn &amp; Checklist ý cốt lõi</strong>
+          <span class="badge ${doneCount===e.checklist.length?'ok':'num'}">Đã thuộc: ${doneCount}/${e.checklist.length} ý</span>
+        </div>
+        ${e.checklist.map((item, idx) => {
+          const checked = !!checks[idx];
+          return `<label class="checklist-item ${checked?'done':''}">
+            <input type="checkbox" data-essay-chk="${e.id}" data-cidx="${idx}" ${checked?'checked':''}>
+            <span>${escHtml(item)}</span>
+          </label>`;
+        }).join('')}
+      </div>` : '';
+
+    html += `
+      <article class="q-card" id="essay-${e.id}">
+        <div class="q-meta">
+          <div class="q-badges">
+            <span class="badge lesson">${escHtml(e.tag)}</span>
+            <span class="badge ${doneCount===e.checklist.length?'ok':''}">Đã thuộc: ${doneCount}/${e.checklist.length} ý</span>
+          </div>
+        </div>
+        <p class="q-prompt">${escHtml(e.title)}</p>
+        <div class="tip-callout"><strong>Mẹo triển khai ý:</strong> ${escHtml(e.tip)}</div>
+        <textarea class="essay-textarea" data-essay-draft="${e.id}" placeholder="Gõ nháp các ý chính của bạn tại đây (tự động lưu)...">${escHtml(draft)}</textarea>
+        <button type="button" class="tool-btn ${isOpen?'':'primary'}" data-essay-toggle="${e.id}">
+          ${isOpen ? 'Ẩn đáp án & Checklist' : 'Xem đáp án chuẩn & Checklist ý'}
+        </button>
+        ${checklistHtml}
+      </article>`;
+  });
+
+  return html;
+}
+
+function renderTheoryTab() {
+  const recallCls = state.recallMode ? 'recall-mode' : '';
+  return `
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Bài 6 · Cách mạng tháng Tám năm 1945</h2>
+          <p class="section-desc">Trọn bộ lý thuyết chuẩn từ tài liệu của bạn + Bảng hệ thống hóa so sánh sự kiện CK1.</p>
+        </div>
+        <button type="button" class="tool-btn ${state.recallMode?'primary':''}" id="btnToggleRecall">
+          ${state.recallMode ? '👁 Hiện lại toàn bộ từ khóa' : '🧠 Tự dò bài (Ẩn từ khóa)'}
+        </button>
+      </div>
+      ${state.recallMode ? `<p style="margin:10px 0 0;font-size:0.84rem;color:var(--gold);font-weight:600;">Đang bật chế độ Tự dò bài: Bấm vào từng ô mờ để kiểm tra xem bạn có nhớ đúng từ khóa / mốc ngày không!</p>` : ''}
+    </div>
+
+    <div class="card theory-section ${recallCls}" id="sec-boicanh">
+      <h3>1. Bối cảnh lịch sử</h3>
+      <h4>Khách quan (Thế giới &amp; Đông Dương)</h4>
+      <ul class="theory-list">
+        <li><span class="kw">Tháng 8/1945</span>: Nhật hoàng tuyên bố <span class="kw">đầu hàng Đồng minh không điều kiện</span>; Chiến tranh thế giới thứ hai kết thúc.</li>
+        <li>Quân Nhật ở Đông Dương <span class="kw">rệu rã</span>; Chính phủ <span class="kw">Trần Trọng Kim hoang mang</span>.</li>
+        <li>⇒ Tạo nên <span class="kw">thời cơ khách quan thuận lợi</span> cho Tổng khởi nghĩa.</li>
+      </ul>
+      <h4>Chủ quan (Trong nước)</h4>
+      <ul class="theory-list">
+        <li>Đảng có sự <span class="kw">chuẩn bị đầy đủ</span> về chủ trương, đường lối, phương pháp; quần chúng đã sẵn sàng hành động.</li>
+        <li><span class="kw">Lực lượng trung gian</span> ngả hẳn về phía cách mạng.</li>
+        <li>→ <span class="kw">Thời cơ cách mạng đã chín muồi</span>.</li>
+      </ul>
+    </div>
+
+    <div class="card theory-section ${recallCls}" id="sec-dienbien">
+      <h3>2. Diễn biến chính của Cách mạng tháng Tám năm 1945</h3>
+      <ul class="theory-list">
+        <li><span class="kw">14/8</span>: Tại nhiều nơi, cấp bộ Đảng đã phát động nhân dân khởi nghĩa.</li>
+        <li><span class="kw">16/8</span>: Giải phóng thị xã <span class="kw">Thái Nguyên</span>.</li>
+        <li><span class="kw">18/8</span>: <span class="kw">Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam</span> giành chính quyền sớm nhất.</li>
+        <li><span class="kw">19/8</span>: Khởi nghĩa thắng lợi ở <span class="kw">Hà Nội</span>.</li>
+        <li><span class="kw">23/8</span>: Nhân dân <span class="kw">Huế</span> giành được chính quyền.</li>
+        <li><span class="kw">25/8</span>: Khởi nghĩa giành thắng lợi tại <span class="kw">Sài Gòn</span>.</li>
+        <li><span class="kw">28/8</span>: <span class="kw">Hà Tiên và Đồng Nai Thượng</span> là những địa danh cuối cùng được giải phóng.</li>
+        <li><span class="kw">30/8</span>: Vua <span class="kw">Bảo Đại tuyên bố thoái vị</span>. Chế độ phong kiến Việt Nam sụp đổ.</li>
+        <li><span class="kw">2/9</span>: <span class="kw">Hồ Chí Minh</span> đọc <span class="kw">Tuyên ngôn Độc lập</span>, thành lập nước <span class="kw">Việt Nam Dân chủ Cộng hòa</span>.</li>
+      </ul>
+    </div>
+
+    <div class="card theory-section ${recallCls}" id="sec-nguyennhan">
+      <h3>3. Nguyên nhân thắng lợi, Ý nghĩa và Bài học kinh nghiệm</h3>
+      <h4>a) Nguyên nhân thắng lợi</h4>
+      <ul class="theory-list">
+        <li><strong>Nguyên nhân chủ quan:</strong>
+          <ul>
+            <li><strong>Đường lối lãnh đạo đúng đắn, sáng tạo:</strong> <span class="kw">Đảng Cộng sản Đông Dương và Hồ Chí Minh</span> vận dụng sáng tạo chủ nghĩa Mác – Lênin; Trung ương Đảng và <span class="kw">Mặt trận Việt Minh</span> linh hoạt, sáng tạo trong chớp thời cơ, phát động quần chúng giành chính quyền.</li>
+            <li><strong>Truyền thống yêu nước, đoàn kết:</strong> Khi Đảng và Mặt trận Việt Minh giương cao ngọn cờ giải phóng dân tộc, toàn dân đã đoàn kết, đồng lòng đứng lên cứu nước.</li>
+            <li><strong>Quá trình chuẩn bị lâu dài, chu đáo:</strong> Đảng chuẩn bị liên tục suốt <span class="kw">15 năm</span> (lực lượng chính trị, lực lượng vũ trang, căn cứ địa, tập dượt quần chúng); phối hợp sáng tạo các lực lượng và hình thức đấu tranh.</li>
+          </ul>
+        </li>
+        <li><strong>Nguyên nhân khách quan:</strong> Thắng lợi của lực lượng <span class="kw">Đồng minh và Hồng quân Liên Xô</span> chống phát xít, đặc biệt là chiến thắng <span class="kw">quân phiệt Nhật Bản</span>.</li>
+      </ul>
+
+      <h4>b) Ý nghĩa lịch sử</h4>
+      <ul class="theory-list">
+        <li><strong>Đối với dân tộc Việt Nam:</strong>
+          <ul>
+            <li>Lật đổ ách cai trị của thực dân Pháp <span class="kw">hơn 80 năm</span>, quân phiệt Nhật <span class="kw">gần 5 năm</span>; chấm dứt thời kì quân chủ <span class="kw">hơn 1000 năm</span>.</li>
+            <li>Mở ra kỉ nguyên mới — <span class="kw">kỉ nguyên độc lập, tự do</span>; thành lập nước Việt Nam Dân chủ Cộng hòa.</li>
+            <li>Đảng Cộng sản Đông Dương trở thành <span class="kw">đảng cầm quyền</span>, nhân dân trở thành <span class="kw">người làm chủ đất nước</span>.</li>
+            <li>Chứng tỏ năng lực lãnh đạo của Đảng Cộng sản, chuẩn bị điều kiện cho những thắng lợi tiếp theo.</li>
+          </ul>
+        </li>
+        <li><strong>Đối với thế giới:</strong>
+          <ul>
+            <li>Góp phần vào chiến thắng <span class="kw">chủ nghĩa phát xít</span> trong Chiến tranh thế giới thứ hai.</li>
+            <li>Góp phần làm <span class="kw">tan rã hệ thống thuộc địa</span> của chủ nghĩa thực dân.</li>
+            <li><span class="kw">Cổ vũ tinh thần đấu tranh</span> của nhân dân các dân tộc thuộc địa và phụ thuộc trên thế giới.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h4>c) Bài học kinh nghiệm</h4>
+      <ul class="theory-list">
+        <li><strong>Sự lãnh đạo của Đảng:</strong> Đường lối đúng đắn trên cơ sở vận dụng sáng tạo chủ nghĩa Mác – Lênin vào thực tiễn Việt Nam; chủ động, linh hoạt, sáng tạo.</li>
+        <li><strong>Khối đại đoàn kết dân tộc:</strong> Hình thức phong phú, sáng tạo để tập hợp, tổ chức quần chúng; đẩy mạnh phong trào thi đua khơi dậy tinh thần yêu nước.</li>
+        <li><strong>Nắm bắt thời cơ:</strong> Xác định đúng thời cơ, chủ động và mau lẹ chớp thời cơ hành động nhằm đưa cách mạng đến thành công.</li>
+      </ul>
+    </div>
+
+    <div class="card" id="sec-sosanh">
+      <h3 style="margin:0 0 12px;font-size:1.05rem;color:var(--accent);">Bảng so sánh &amp; Hệ thống hóa sự kiện CK1</h3>
+
+      <h4 style="margin:0 0 8px;font-size:0.93rem;color:var(--gold);">1. So sánh Liên hợp quốc (LHQ) và Hiệp hội các quốc gia Đông Nam Á (ASEAN)</h4>
+      <div class="table-wrap" style="margin-bottom:16px;">
+        <table class="cmp-table">
+          <thead>
+            <tr><th>Tiêu chí</th><th>Liên hợp quốc (1945)</th><th>ASEAN (1967)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Phạm vi &amp; Tính chất</strong></td><td>Tổ chức quốc tế đa phương toàn cầu lớn nhất hành tinh.</td><td>Tổ chức liên kết khu vực Đông Nam Á.</td></tr>
+            <tr><td><strong>Văn kiện nền tảng</strong></td><td>Hiến chương Liên hợp quốc (thông qua 25/6, kí 26/6, hiệu lực 24/10/1945).</td><td>Tuyên bố Băng Cốc (8/8/1967), Hiệp ước Ba-li (1976), Hiến chương ASEAN (2007).</td></tr>
+            <tr><td><strong>Mục tiêu hàng đầu</strong></td><td>Duy trì hòa bình và an ninh thế giới; phát triển quan hệ hữu nghị, hợp tác quốc tế.</td><td>Thúc đẩy tăng trưởng kinh tế, tiến bộ xã hội, phát triển văn hóa; hòa bình và ổn định khu vực.</td></tr>
+            <tr><td><strong>Việt Nam tham gia</strong></td><td>Thành viên từ năm 1977, đóng góp tích cực vào gìn giữ hòa bình &amp; phát triển.</td><td>Thành viên thứ 7 (28/7/1995), cầu nối mở rộng ASEAN-10.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 style="margin:0 0 8px;font-size:0.93rem;color:var(--gold);">2. Lộ trình hình thành Cộng đồng ASEAN (1967 – 2015) — Tránh nhầm mốc!</h4>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr><th>Mốc năm</th><th>Văn kiện / Sự kiện</th><th>Ý nghĩa chốt (hay hỏi trắc nghiệm)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1967</strong></td><td>Tuyên bố Băng Cốc (Thái Lan)</td><td><strong>Khởi nguồn</strong> ý tưởng xây dựng cộng đồng các quốc gia ĐNÁ hòa bình, thịnh vượng.</td></tr>
+            <tr><td><strong>1997</strong></td><td>Tầm nhìn ASEAN 2020 (Ma-lai-xi-a)</td><td>Văn kiện đầu tiên <strong>chính thức khẳng định</strong> ý tưởng xây dựng Cộng đồng ASEAN.</td></tr>
+            <tr><td><strong>2003</strong></td><td>Tuyên bố Hòa hợp ASEAN II (Ba-li II)</td><td>Đề ra kế hoạch xây dựng Cộng đồng ASEAN trên <strong>3 trụ cột</strong> (APSC, AEC, ASCC).</td></tr>
+            <tr><td><strong>2015</strong></td><td>Tuyên bố Cua-la Lăm-pơ (22/11/2015)</td><td>Đánh dấu sự <strong>ra đời</strong> Cộng đồng ASEAN (chính thức hình thành 31/12/2015).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderTimelineTab() {
+  const isCmt8 = state.tlMode === 'cmt8';
+  let items = isCmt8 ? TIMELINE_CMT8 : TIMELINE_WORLD.filter(x => state.tlCat === 'all' || x.cat === state.tlCat);
+  if (state.tlSelected >= items.length) state.tlSelected = 0;
+
+  const catPills = !isCmt8 ? `
+    <div class="filter-row" style="margin-top:10px;">
+      <span class="filter-label">Mạch sự kiện:</span>
+      <button type="button" class="pill ${state.tlCat==='all'?'active':''}" data-tlcat="all">Tất cả</button>
+      <button type="button" class="pill ${state.tlCat==='world'?'active':''}" data-tlcat="world">Thế giới &amp; LHQ</button>
+      <button type="button" class="pill ${state.tlCat==='asean'?'active':''}" data-tlcat="asean">ASEAN</button>
+      <button type="button" class="pill ${state.tlCat==='vn'?'active':''}" data-tlcat="vn">Việt Nam</button>
+    </div>` : '';
+
+  const listHtml = items.map((it, idx) => {
+    const active = idx === state.tlSelected;
+    return `
+      <div class="tl-item ${active ? 'active' : ''}" data-tlidx="${idx}">
+        <div class="tl-date">${escHtml(it.date)} ${it.loc ? '· ' + escHtml(it.loc) : ''}</div>
+        <div class="tl-title">${escHtml(it.title)}</div>
+        ${active ? `<div class="tl-detail">${escHtml(it.detail)}</div>` : ''}
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Dòng thời gian tương tác (Timeline Lịch sử)</h2>
+          <p class="section-desc">Bấm vào từng mốc để mở rộng bối cảnh, địa danh và điểm hay ra thi.</p>
+        </div>
+        <div class="seg-group">
+          <button type="button" class="seg-btn ${isCmt8?'active':''}" data-tlmode="cmt8">15 ngày CM tháng Tám</button>
+          <button type="button" class="seg-btn ${!isCmt8?'active':''}" data-tlmode="world">Tiến trình 1945 – 2015</button>
+        </div>
+      </div>
+      ${catPills}
+    </div>
+    <div class="card">
+      <div class="timeline-list">${listHtml}</div>
+    </div>
+  `;
+}
+
+function startNewMatchRound() {
+  if (matchInterval) { clearInterval(matchInterval); matchInterval = null; }
+  const pool = [...FLASHCARDS].sort(() => Math.random() - 0.5).slice(0, 6);
+  state.matchPairs = pool;
+  state.matchRightOrder = [...pool].sort(() => Math.random() - 0.5);
+  state.matchPickedLeft = null;
+  state.matchMatchedIds = {};
+  state.matchMistakes = 0;
+  state.matchCombo = 0;
+  state.matchSeconds = 0;
+  state.matchDone = false;
+  matchInterval = setInterval(() => {
+    if (state.activeTab === 'flash' && state.flashSubMode === 'match' && !state.matchDone) {
+      state.matchSeconds++;
+      const el = document.getElementById('matchClock');
+      if (el) el.textContent = state.matchSeconds + 's';
+    }
+  }, 1000);
+}
+
+function renderFlashTab() {
+  const isCards = state.flashSubMode === 'cards';
+  let headerHtml = `
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Ôn mốc nhanh · Flashcard &amp; Ghép cặp sự kiện</h2>
+          <p class="section-desc">Luyện phản xạ nhớ chuẩn mốc ngày – năm – sự kiện đặc trưng của môn Lịch sử 12.</p>
+        </div>
+        <div class="seg-group">
+          <button type="button" class="seg-btn ${isCards?'active':''}" data-fsub="cards">🃏 Thẻ Flashcard</button>
+          <button type="button" class="seg-btn ${!isCards?'active':''}" data-fsub="match">⚡ Ghép cặp tốc độ</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  if (isCards) {
+    const cards = FLASHCARDS.filter(c => state.flashCat === 'all' || c.cat === state.flashCat);
+    if (state.flashIdx >= cards.length) state.flashIdx = 0;
+    const cur = cards[state.flashIdx];
+    const knownCount = cards.filter(c => state.flashKnown[c.id]).length;
+    const isKnown = !!state.flashKnown[cur.id];
+
+    return headerHtml + `
+      <div class="card">
+        <div class="filter-row" style="justify-content:space-between;margin-bottom:10px;">
+          <div class="filter-row">
+            <button type="button" class="pill ${state.flashCat==='all'?'active':''}" data-fcat="all">Tất cả (${FLASHCARDS.length})</button>
+            <button type="button" class="pill ${state.flashCat==='cmt8'?'active':''}" data-fcat="cmt8">CM tháng Tám</button>
+            <button type="button" class="pill ${state.flashCat==='world'?'active':''}" data-fcat="world">Thế giới &amp; LHQ</button>
+            <button type="button" class="pill ${state.flashCat==='asean'?'active':''}" data-fcat="asean">ASEAN</button>
+          </div>
+          <span class="badge ok">Đã thuộc: ${knownCount}/${cards.length}</span>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcardBox" role="button" tabindex="0">
+            <div class="fc-side-tag">${state.flashFlipped ? 'Sự kiện & Ghi chú nhớ nhanh' : 'Mốc thời gian · Bấm để lật thẻ'} (${state.flashIdx + 1}/${cards.length})</div>
+            <div class="fc-main">${escHtml(state.flashFlipped ? cur.event : cur.date)}</div>
+            <div class="fc-sub">${escHtml(state.flashFlipped ? cur.hint : 'Thử nhẩm lại sự kiện tương ứng rồi bấm lật thẻ!')}</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="tool-btn" id="btnFcPrev">← Thẻ trước</button>
+            <button type="button" class="tool-btn" id="btnFcNext">Thẻ sau →</button>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="tool-btn ${isKnown?'primary':''}" id="btnFcKnown">
+              ${isKnown ? '✓ Đã thuộc mốc này' : 'Đánh dấu đã thuộc'}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  } else {
+    if (state.matchPairs.length === 0) startNewMatchRound();
+    const matchedCount = Object.keys(state.matchMatchedIds).length;
+    const leftHtml = state.matchPairs.map(p => {
+      const done = !!state.matchMatchedIds[p.id];
+      const picked = state.matchPickedLeft === p.id;
+      return `<button type="button" class="match-card ${done?'matched':picked?'picked':''}" data-mleft="${p.id}" ${done?'disabled':''}>📅 ${escHtml(p.date)}</button>`;
+    }).join('');
+    const rightHtml = state.matchRightOrder.map(p => {
+      const done = !!state.matchMatchedIds[p.id];
+      return `<button type="button" class="match-card ${done?'matched':''}" data-mright="${p.id}" ${done?'disabled':''}>${escHtml(p.event)}</button>`;
+    }).join('');
+
+    return headerHtml + `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="badge num">Đã ghép: ${matchedCount}/6</span>
+            <span class="badge ok">Combo: ×${state.matchCombo}</span>
+            <span class="badge err">Sai: ${state.matchMistakes}</span>
+            <span class="badge">⏱ <span id="matchClock">${state.matchSeconds}s</span></span>
+          </div>
+          <button type="button" class="tool-btn primary" id="btnNewMatch">🔄 Chơi ván mới</button>
+        </div>
+        <p class="section-desc" style="margin-bottom:10px;">Chọn 1 <strong>Mốc thời gian</strong> bên trái rồi bấm vào <strong>Sự kiện</strong> tương ứng bên phải.</p>
+        ${state.matchDone ? `<div class="explain-box" style="margin-bottom:12px;"><div class="explain-title">🎉 Hoàn thành ván ghép cặp trong ${state.matchSeconds} giây (sai ${state.matchMistakes} lần)!</div>Bấm <strong>Chơi ván mới</strong> để luyện tiếp 6 mốc ngẫu nhiên khác.</div>` : ''}
+        <div class="match-grid">
+          <div class="match-col">${leftHtml}</div>
+          <div class="match-col">${rightHtml}</div>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function renderTipsTab() {
+  return `
+    <div class="card">
+      <h2 class="section-title">Mẹo làm bài &amp; Bẫy đề Lịch Sử 12 CK1</h2>
+      <p class="section-desc">Hệ thống từ khóa nhận diện nhanh, chiến thuật đọc tư liệu Đúng – Sai và 6 "bẫy" dễ mất điểm nhất.</p>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <h3>1. Giải mã từ khóa đề Lịch sử</h3>
+        <ul>
+          <li><strong>"Khởi nguồn" vs "Chính thức khẳng định" (Cộng đồng ASEAN):</strong> Khởi nguồn = <em>Tuyên bố Băng Cốc (1967)</em>; Chính thức khẳng định = <em>Tầm nhìn ASEAN 2020 (1997)</em>.</li>
+          <li><strong>"Quyết định nhất" / "Hàng đầu":</strong> Trong CM tháng Tám, nguyên nhân quyết định luôn là <em>chủ quan (sự lãnh đạo đúng đắn của Đảng)</em>, không phải thắng lợi của Đồng minh.</li>
+          <li><strong>"Sớm nhất" vs "Cuối cùng" (CM tháng Tám):</strong> Sớm nhất ở tỉnh lị (18/8) = <em>Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam</em>; Cuối cùng (28/8) = <em>Hà Tiên, Đồng Nai Thượng</em>.</li>
+          <li><strong>"Sụp đổ hoàn toàn chế độ phong kiến":</strong> Chọn <em>Vua Bảo Đại thoái vị (30/8)</em>, không nhầm với <em>Tuyên ngôn Độc lập (2/9)</em>.</li>
+        </ul>
+      </div>
+
+      <div class="tip-card blue">
+        <h3>2. Chiến thuật làm câu Đúng – Sai (Tư liệu)</h3>
+        <ul>
+          <li><strong>Bước 1 — Đối chiếu trực tiếp với đoạn trích:</strong> Ý (a) thường là mức Nhận biết, câu trả lời nằm ngay trong câu chữ của tư liệu.</li>
+          <li><strong>Bước 2 — Cảnh giác từ phủ định tuyệt đối:</strong> Các cụm <em>"hoàn toàn mất đi", "duy nhất", "chưa hướng tới", "tuyệt đối thuộc về"</em> rất hay là mệnh đề <strong>Sai</strong>.</li>
+          <li><strong>Bước 3 — Kiểm tra mốc thời gian &amp; chủ thể:</strong> Ví dụ: "mục đích chính của ASEAN là duy trì hòa bình <em>thế giới</em>" → <strong>Sai</strong> (đó là mục đích của <em>Liên hợp quốc</em>; ASEAN là phạm vi <em>khu vực</em>).</li>
+        </ul>
+      </div>
+
+      <div class="tip-card gold">
+        <h3>3. Điểm mặt 6 "bẫy" kinh điển trong đề</h3>
+        <ul>
+          <li><strong>Bẫy kẻ thù trong CM tháng Tám:</strong> Nhân dân ta giành chính quyền từ tay <em>phát xít Nhật</em> (vì Nhật đã đảo chính hất cẳng Pháp ngày 9/3/1945).</li>
+          <li><strong>Bẫy hội nghị LHQ:</strong> Thống nhất thành lập = <em>I-an-ta (2/1945)</em>; Thông qua &amp; kí Hiến chương = <em>Xan Phran-xi-xcô (6/1945)</em>.</li>
+          <li><strong>Bẫy thứ tự gia nhập ASEAN:</strong> Thành viên thứ 6 = <em>Bru-nây (1984)</em>; thứ 7 = <em>Việt Nam (1995)</em>; thứ 10 = <em>Cam-pu-chia (1999)</em>.</li>
+          <li><strong>Bẫy 3 trụ cột Cộng đồng ASEAN:</strong> Chính trị – An ninh (APSC), Kinh tế (AEC), Văn hóa – Xã hội (ASCC) — không có "Quân sự" hay "Quốc phòng".</li>
+          <li><strong>Bẫy mốc 30/8 và 2/9:</strong> 30/8 chấm dứt quân chủ; 2/9 khai sinh nước Việt Nam Dân chủ Cộng hòa.</li>
+          <li><strong>Bẫy mở rộng ASEAN:</strong> Diễn ra <em>lâu dài và đầy trở ngại</em> (chiến tranh Đông Dương, Chiến tranh lạnh, vấn đề Cam-pu-chia), không hề "thuận lợi, dễ dàng".</li>
+        </ul>
+      </div>
+
+      <div class="tip-card green">
+        <h3>4. Phân bổ thời gian phòng thi (45 phút)</h3>
+        <ul>
+          <li><strong>15 phút đầu — Phần I (Trắc nghiệm):</strong> Lướt 1 vòng làm chắc các câu nhận biết/mốc năm. Câu phân vân bấm <em>Đánh dấu</em> để quay lại sau.</li>
+          <li><strong>15 phút tiếp — Phần II (Đúng – Sai):</strong> Đọc kĩ tư liệu, gạch chân từ khóa thời gian và chủ thể, kiểm tra từng ý độc lập để tối ưu điểm (đúng 4/4 ý được trọn 1,0đ).</li>
+          <li><strong>10 phút — Phần III (Tự luận, nếu có):</strong> Gạch ý rõ ràng theo cặp (Chủ quan – Khách quan; Dân tộc – Thế giới; 3 bài học kinh nghiệm).</li>
+          <li><strong>5 phút cuối:</strong> Rà soát các câu đánh dấu và kiểm tra không bỏ trống ý nào.</li>
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+function renderSidebar() {
+  const st = computeStats();
+  const pct = st.totalItems > 0 ? Math.round((st.answered / st.totalItems) * 100) : 0;
+  const hideCheck = state.mode === 'exam' && !state.examSubmitted;
+
+  let navCardHtml = '';
+  if (state.activeTab === 'mcq') {
+    const list = getFilteredMcq();
+    const dots = list.map((q, idx) => {
+      const a = state.mcqAnswers[q.id];
+      let cls = 'q-dot';
+      if (a) {
+        if (hideCheck) cls += ' sel';
+        else cls += (a === q.ans ? ' ok' : ' err');
+      }
+      if (state.bookmarks[q.id]) cls += ' bm';
+      return `<button type="button" class="${cls}" data-jump="card-${q.id}" title="Câu ${idx+1}">${idx+1}</button>`;
+    }).join('');
+
+    navCardHtml = `
+      <div class="card">
+        <div style="font-weight:750;font-size:0.9rem;margin-bottom:9px;">Nhảy nhanh câu Trắc nghiệm (${list.length})</div>
+        <div class="q-grid">${dots || '<span style="grid-column:1/-1;font-size:0.82rem;color:var(--text-soft);">Trống</span>'}</div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-dot" style="background:var(--green);"></span>Đúng</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--red);"></span>Sai</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--blue);"></span>Đã chọn</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--gold);"></span>Đánh dấu</span>
+        </div>
+      </div>`;
+  } else if (state.activeTab === 'tf') {
+    const dots = TF_DATA.map((q, idx) => {
+      const obj = state.tfAnswers[q.id] || {};
+      const cnt = Object.keys(obj).length;
+      let cls = 'q-dot';
+      if (cnt === 4) {
+        if (hideCheck) cls += ' sel';
+        else {
+          let allOk = true;
+          for (let i = 0; i < 4; i++) if (obj[i] !== q.ans[i]) allOk = false;
+          cls += allOk ? ' ok' : ' err';
+        }
+      } else if (cnt > 0) cls += ' sel';
+      if (state.bookmarks[q.id]) cls += ' bm';
+      return `<button type="button" class="${cls}" data-jump="card-${q.id}">C${idx+1}</button>`;
+    }).join('');
+    navCardHtml = `
+      <div class="card">
+        <div style="font-weight:750;font-size:0.9rem;margin-bottom:9px;">Nhảy nhanh câu Đúng – Sai</div>
+        <div class="q-grid">${dots}</div>
+      </div>`;
+  } else {
+    navCardHtml = `
+      <div class="card">
+        <div style="font-weight:750;font-size:0.9rem;margin-bottom:9px;">Chuyển nhanh tới đề &amp; công cụ</div>
+        <div class="quick-nav-list">
+          <button type="button" class="quick-nav-btn" data-gotab="mcq"><span>Phần I · Trắc nghiệm</span><span class="tab-badge">74</span></button>
+          <button type="button" class="quick-nav-btn" data-gotab="tf"><span>Phần II · Đúng – Sai</span><span class="tab-badge">6</span></button>
+          <button type="button" class="quick-nav-btn" data-gotab="essay"><span>Phần III · Tự luận</span><span class="tab-badge">4</span></button>
+          <button type="button" class="quick-nav-btn" data-gotab="theory"><span>Lý thuyết Bài 6 &amp; So sánh</span><span>→</span></button>
+          <button type="button" class="quick-nav-btn" data-gotab="timeline"><span>Dòng thời gian</span><span>→</span></button>
+          <button type="button" class="quick-nav-btn" data-gotab="flash"><span>Ôn mốc nhanh</span><span>→</span></button>
+        </div>
+      </div>`;
+  }
+
+  return `
+    <div class="card">
+      <div class="progress-top">
+        <span style="font-weight:750;font-size:0.94rem;">Tiến độ ôn tập</span>
+        <span class="progress-pct">${pct}%</span>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-val">${st.answered}/${st.totalItems}</div><div class="stat-lbl">Đã làm</div></div>
+        <div class="stat-box"><div class="stat-val green">${hideCheck ? '—' : st.correct}</div><div class="stat-lbl">Đúng</div></div>
+        <div class="stat-box"><div class="stat-val red">${hideCheck ? '—' : st.wrong}</div><div class="stat-lbl">Sai</div></div>
+      </div>
+      <div class="side-actions">
+        <button type="button" class="tool-btn" id="btnRetryWrong">Làm lại sai</button>
+        <button type="button" class="tool-btn" id="btnResetAll">Làm lại hết</button>
+      </div>
+    </div>
+    ${navCardHtml}
+    <div class="card" style="background:var(--gold-soft);border-color:var(--gold-border);">
+      <div style="font-weight:750;font-size:0.88rem;color:var(--gold);margin-bottom:5px;">💡 Gợi ý ôn nhanh trước giờ thi</div>
+      <p style="margin:0 0 10px;font-size:0.82rem;color:var(--text-muted);">Học thuộc 9 mốc ngày Cách mạng tháng Tám (14/8 → 2/9) và kiểm tra phản xạ bằng trò chơi ghép cặp.</p>
+      <button type="button" class="tool-btn primary" style="width:100%;justify-content:center;" data-gotab="timeline">Mở Dòng thời gian →</button>
+    </div>
+  `;
+}
+
+function renderAll() {
+  const main = document.getElementById('mainCol');
+  const side = document.getElementById('sidebarCol');
+
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === state.activeTab);
+  });
+
+  if (state.activeTab === 'mcq') main.innerHTML = renderMcqTab();
+  else if (state.activeTab === 'tf') main.innerHTML = renderTfTab();
+  else if (state.activeTab === 'essay') main.innerHTML = renderEssayTab();
+  else if (state.activeTab === 'theory') main.innerHTML = renderTheoryTab();
+  else if (state.activeTab === 'timeline') main.innerHTML = renderTimelineTab();
+  else if (state.activeTab === 'flash') main.innerHTML = renderFlashTab();
+  else if (state.activeTab === 'tips') main.innerHTML = renderTipsTab();
+
+  side.innerHTML = renderSidebar();
+  bindDynamicEvents();
+}
+
+function bindDynamicEvents() {
+  // MCQ search
+  const searchEl = document.getElementById('mcqSearchInput');
+  if (searchEl) {
+    searchEl.addEventListener('input', e => {
+      state.searchText = e.target.value;
+      const pos = e.target.selectionStart;
+      renderAll();
+      const again = document.getElementById('mcqSearchInput');
+      if (again) { again.focus(); again.setSelectionRange(pos, pos); }
+    });
+  }
+
+  // Lesson & status filter pills
+  document.querySelectorAll('[data-lesson]').forEach(btn => {
+    btn.addEventListener('click', () => { state.filterLesson = btn.dataset.lesson; renderAll(); });
+  });
+  document.querySelectorAll('[data-status]').forEach(btn => {
+    btn.addEventListener('click', () => { state.filterStatus = btn.dataset.status; renderAll(); });
+  });
+
+  // MCQ option selection
+  document.querySelectorAll('[data-mcq-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.mcqId;
+      if (state.mode === 'exam' && state.examSubmitted) return;
+      state.mcqAnswers[id] = btn.dataset.orig;
+      saveState();
+      renderAll();
+    });
+  });
+
+  // TF selection
+  document.querySelectorAll('[data-tf-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (state.mode === 'exam' && state.examSubmitted) return;
+      const id = btn.dataset.tfId;
+      const sidx = btn.dataset.sidx;
+      if (!state.tfAnswers[id]) state.tfAnswers[id] = {};
+      state.tfAnswers[id][sidx] = btn.dataset.val;
+      saveState();
+      renderAll();
+    });
+  });
+
+  // Bookmarks
+  document.querySelectorAll('[data-bm]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.bm;
+      state.bookmarks[id] = !state.bookmarks[id];
+      if (!state.bookmarks[id]) delete state.bookmarks[id];
+      saveState();
+      renderAll();
+    });
+  });
+
+  // Jump buttons
+  document.querySelectorAll('[data-jump]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.jump);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Go-to-tab buttons
+  document.querySelectorAll('[data-gotab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.activeTab = btn.dataset.gotab;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    });
+  });
+
+  // Retry wrong & Reset all
+  const retryBtn = document.getElementById('btnRetryWrong');
+  if (retryBtn) {
+    retryBtn.addEventListener('click', () => {
+      let cleared = 0;
+      MCQ_DATA.forEach(q => {
+        if (state.mcqAnswers[q.id] && state.mcqAnswers[q.id] !== q.ans) {
+          delete state.mcqAnswers[q.id];
+          cleared++;
+        }
+      });
+      TF_DATA.forEach(q => {
+        const obj = state.tfAnswers[q.id];
+        if (obj) {
+          for (let i = 0; i < 4; i++) {
+            if (obj[i] !== undefined && obj[i] !== q.ans[i]) {
+              delete obj[i];
+              cleared++;
+            }
+          }
+        }
+      });
+      saveState();
+      renderAll();
+      showToast(cleared > 0 ? `Đã xóa ${cleared} ý làm sai để bạn làm lại!` : 'Hiện chưa có câu làm sai nào.');
+    });
+  }
+
+  const resetBtn = document.getElementById('btnResetAll');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      openModal(
+        'Đặt lại toàn bộ tiến độ?',
+        'Thao tác này sẽ xóa tất cả đáp án Trắc nghiệm và Đúng – Sai bạn đã chọn để làm mới từ đầu (nháp Tự luận và đánh dấu vẫn được giữ).',
+        [
+          { label: 'Hủy' },
+          {
+            label: 'Đặt lại ngay',
+            primary: true,
+            onClick: () => {
+              state.mcqAnswers = {};
+              state.tfAnswers = {};
+              state.examSubmitted = false;
+              saveState();
+              renderAll();
+              showToast('Đã đặt lại toàn bộ câu trả lời.');
+            }
+          }
+        ]
+      );
+    });
+  }
+
+  // Essay events
+  document.querySelectorAll('[data-essay-draft]').forEach(ta => {
+    ta.addEventListener('input', e => {
+      state.essayDrafts[ta.dataset.essayDraft] = e.target.value;
+      saveState();
+    });
+  });
+  document.querySelectorAll('[data-essay-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.essayToggle;
+      state.essayOpen[id] = !state.essayOpen[id];
+      renderAll();
+    });
+  });
+  document.querySelectorAll('[data-essay-chk]').forEach(chk => {
+    chk.addEventListener('change', () => {
+      const id = chk.dataset.essayChk;
+      const cidx = Number(chk.dataset.cidx);
+      if (!state.essayChecks[id]) state.essayChecks[id] = [];
+      state.essayChecks[id][cidx] = chk.checked;
+      saveState();
+      renderAll();
+    });
+  });
+
+  // Theory Active Recall
+  const recallBtn = document.getElementById('btnToggleRecall');
+  if (recallBtn) {
+    recallBtn.addEventListener('click', () => {
+      state.recallMode = !state.recallMode;
+      renderAll();
+    });
+  }
+  document.querySelectorAll('.recall-mode .kw').forEach(el => {
+    el.addEventListener('click', () => el.classList.toggle('revealed'));
+  });
+
+  // Timeline events
+  document.querySelectorAll('[data-tlmode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.tlMode = btn.dataset.tlmode;
+      state.tlSelected = 0;
+      renderAll();
+    });
+  });
+  document.querySelectorAll('[data-tlcat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.tlCat = btn.dataset.tlcat;
+      state.tlSelected = 0;
+      renderAll();
+    });
+  });
+  document.querySelectorAll('[data-tlidx]').forEach(el => {
+    el.addEventListener('click', () => {
+      state.tlSelected = Number(el.dataset.tlidx);
+      renderAll();
+    });
+  });
+
+  // Flashcards & Match events
+  document.querySelectorAll('[data-fsub]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.flashSubMode = btn.dataset.fsub;
+      if (state.flashSubMode === 'match' && state.matchPairs.length === 0) startNewMatchRound();
+      renderAll();
+    });
+  });
+  document.querySelectorAll('[data-fcat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.flashCat = btn.dataset.fcat;
+      state.flashIdx = 0;
+      state.flashFlipped = false;
+      renderAll();
+    });
+  });
+  const fcBox = document.getElementById('flashcardBox');
+  if (fcBox) {
+    fcBox.addEventListener('click', () => { state.flashFlipped = !state.flashFlipped; renderAll(); });
+  }
+  const fcPrev = document.getElementById('btnFcPrev');
+  if (fcPrev) {
+    fcPrev.addEventListener('click', () => {
+      const cards = FLASHCARDS.filter(c => state.flashCat === 'all' || c.cat === state.flashCat);
+      state.flashIdx = (state.flashIdx - 1 + cards.length) % cards.length;
+      state.flashFlipped = false;
+      renderAll();
+    });
+  }
+  const fcNext = document.getElementById('btnFcNext');
+  if (fcNext) {
+    fcNext.addEventListener('click', () => {
+      const cards = FLASHCARDS.filter(c => state.flashCat === 'all' || c.cat === state.flashCat);
+      state.flashIdx = (state.flashIdx + 1) % cards.length;
+      state.flashFlipped = false;
+      renderAll();
+    });
+  }
+  const fcKnown = document.getElementById('btnFcKnown');
+  if (fcKnown) {
+    fcKnown.addEventListener('click', () => {
+      const cards = FLASHCARDS.filter(c => state.flashCat === 'all' || c.cat === state.flashCat);
+      const cur = cards[state.flashIdx];
+      state.flashKnown[cur.id] = !state.flashKnown[cur.id];
+      saveState();
+      renderAll();
+    });
+  }
+
+  const newMatchBtn = document.getElementById('btnNewMatch');
+  if (newMatchBtn) {
+    newMatchBtn.addEventListener('click', () => { startNewMatchRound(); renderAll(); });
+  }
+  document.querySelectorAll('[data-mleft]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.matchPickedLeft = btn.dataset.mleft;
+      renderAll();
+    });
+  });
+  document.querySelectorAll('[data-mright]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!state.matchPickedLeft) {
+        showToast('Hãy chọn 1 mốc thời gian ở cột bên trái trước nhé!');
+        return;
+      }
+      const rid = btn.dataset.mright;
+      if (rid === state.matchPickedLeft) {
+        state.matchMatchedIds[rid] = true;
+        state.matchPickedLeft = null;
+        state.matchCombo++;
+        if (Object.keys(state.matchMatchedIds).length === state.matchPairs.length) {
+          state.matchDone = true;
+          if (matchInterval) { clearInterval(matchInterval); matchInterval = null; }
+        }
+        renderAll();
+      } else {
+        state.matchMistakes++;
+        state.matchCombo = 0;
+        btn.classList.add('wrong-flash');
+        setTimeout(() => btn.classList.remove('wrong-flash'), 400);
+        showToast('Chưa khớp! Thử lại nhé.');
+      }
+    });
+  });
+}
+
+// Static Header Events
+document.getElementById('tabsBar').addEventListener('click', e => {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  state.activeTab = btn.dataset.tab;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  renderAll();
+});
+
+document.getElementById('btnModePractice').addEventListener('click', () => {
+  if (state.mode !== 'practice') startPracticeMode();
+});
+document.getElementById('btnModeExam').addEventListener('click', () => {
+  if (state.mode !== 'exam') startExamMode();
+});
+document.getElementById('btnSubmitExam').addEventListener('click', () => submitExam(false));
+document.getElementById('btnShuffle').addEventListener('click', shuffleQuestions);
+
+document.querySelectorAll('[data-density]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.density = btn.dataset.density;
+    applyAppearance();
+    saveState();
+  });
+});
+
+document.getElementById('btnFontDown').addEventListener('click', () => {
+  state.fontScale = Math.max(-1, state.fontScale - 1);
+  applyAppearance(); saveState();
+});
+document.getElementById('btnFontReset').addEventListener('click', () => {
+  state.fontScale = 0;
+  applyAppearance(); saveState();
+});
+document.getElementById('btnFontUp').addEventListener('click', () => {
+  state.fontScale = Math.min(1, state.fontScale + 1);
+  applyAppearance(); saveState();
+});
+document.getElementById('btnTheme').addEventListener('click', () => {
+  state.dark = !state.dark;
+  applyAppearance(); saveState();
+});
+document.getElementById('modalBackdrop').addEventListener('click', e => {
+  if (e.target.id === 'modalBackdrop') closeModal();
+});
+
+loadState();
+applyAppearance();
+renderAll();
+</script>
+</body>
+</html>
